@@ -2,6 +2,17 @@
 
 更新：2026-11-05。仅采集、校验和发布数据，不执行交易。
 
+## Mac mini 正式收盘更新
+
+北京时间每个交易日 18:10，`com.heima.bao-close-shadow` 保存宝硕原始日线与复权事件凭证。18:25，`com.heima.bao-close-publish` 校验收盘日期、86 个行业、复权、逐股价格和五个指数。18:45 与 19:15 为补偿时段。已发布的收盘只核对线上文件。交易日历决定休市跳过。
+
+- `run_bao_close.py` 读取本地私有归档。已收盘的日期逐日校验，沪深覆盖率至少 95%。历史回补可显式使用最近正式快照的固定分母，正式结果保留分母来源。
+- `prepare_bao_release.py` 生成正式宽度及刷新状态两份汇总文件。
+- `publish_mini_bao_close.py` 使用 Mac mini 的本项目部署密钥和临时检出目录提交数据，并核对两份正式站文件的摘要。校验失败时保留上次正式数据。
+- 机器上的发布目录为 `~/.heima-private-state/publisher`，其中 `seed` 保存校验过的连续起始日线，`tools` 保存经过校验的宝硕与独立行情采集程序，`logs` 和 `runs` 保存运行记录。真实行情和凭据均保存在私有目录。
+
+以下保留 2026 年 11 月初的旧入口与迁移记录。
+
 ## 当前范围
 
 - 页面：<https://www.heimaq.com/radar#market-breadth>。
@@ -10,7 +21,7 @@
 - 来源目前不提供MA50，继续留空，不把缺失当成通过。
 - 盘中不写入当天收盘。2026年休市日期来自交易所官方年度通知，法定调休周末仍不开市。
 
-## 唯一推荐入口
+## 旧收盘入口
 
 源码目录：`/Users/leon/Library/Mobile Documents/iCloud~md~obsidian/Documents/投资/tools/r02-sector-dashboard`
 
