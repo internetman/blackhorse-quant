@@ -113,4 +113,36 @@ class MiddayTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'afternoon'):
             midday.build_snapshot({},[],{},[],{},5000,NOW,NOW.replace(hour=13))
 
+    def test_verified_bao_membership_requires_complete_private_source(self):
+        base = snapshot(PRIOR)
+        base.update(scopeVersion=midday.BAO_CLOSE_SCOPE, publicationApproved=True, publishable=True,
+                    membershipDate=PRIOR, rows=[dict(industry=str(i)) for i in range(86)])
+        base['dailyHistory']['provider'] = 'BaoStock'
+        stocks = [dict(code=f'{i:06d}', secid=f'0.{i:06d}', industry=str(i % 86), close=10.0)
+                  for i in range(4800)]
+        with tempfile.TemporaryDirectory() as folder:
+            cache = Path(folder)/'legacy-cache'
+            self.assertEqual(midday.resolve_membership(base, stocks, cache), stocks)
+            for invalid in (None, stocks[:4700], stocks[:-1] + [stocks[0]],
+                            stocks[:-1] + [dict(stocks[-1], industry='unknown')]):
+                with self.assertRaises(ValueError):
+                    midday.resolve_membership(base, invalid, cache)
+            self.assertFalse(cache.exists())
+
+    def test_private_noon_evidence_does_not_write_in_checkout(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)/'repo'
+            root.mkdir()
+            (root/'market-trading-calendar.json').write_text(CALENDAR)
+            (root/'market-breadth.json').write_text(json.dumps(snapshot(PRIOR)))
+            evidence = Path(folder)/'private-noon-evidence'
+            with patch('midday_breadth.resolve_membership', return_value=[STOCK]), \
+                 patch('requests.Session'), \
+                 patch('midday_breadth.verified_sources', return_value=({}, 5000)), \
+                 patch('midday_breadth.atomic_json', side_effect=RuntimeError('stop before stock requests')) as write:
+                with self.assertRaisesRegex(RuntimeError, 'stop before stock requests'):
+                    midday.collect(root, NOW, evidence_root=evidence)
+            self.assertEqual(write.call_args.args[0].parent.parent, evidence)
+            self.assertFalse((root/'output').exists())
+
 if __name__=='__main__':unittest.main()

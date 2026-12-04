@@ -62,8 +62,8 @@ def validate_pair(root, calendar, expected, previous=None):
     return data
 
 
-def verify_live(root):
-    hashes = {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in FILES}
+def verify_live(root, names=FILES):
+    hashes = {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in names}
     end = time.monotonic() + 100
     while time.monotonic() < end:
         try:
@@ -78,7 +78,7 @@ def verify_live(root):
         except (URLError, TimeoutError):
             pass
         time.sleep(5)
-    raise RuntimeError("GitHub updated but the production close files have not both been verified")
+    raise RuntimeError("The two published data files could not be verified on the live website")
 
 
 def release(tree, bundle, expected):

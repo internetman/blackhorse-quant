@@ -19,6 +19,7 @@ from pathlib import Path
 from market_breadth import ROOT, ZONE, atomic_json, summarize
 from complete_breadth import VERSION, fetch_history, parse_tencent, stock_universe
 from daily_breadth import read_json, run_lock, validate_snapshot, ADJUSTED_SCOPES, require_publishable
+from prepare_bao_release import SCOPE as BAO_CLOSE_SCOPE
 from refresh_public_breadth import BETA, quote_timestamp
 from trading_calendar import expected_close, is_trading_day, load_calendar
 
@@ -177,7 +178,29 @@ def coverage_still_reachable(total_members, failures, universe_count):
     return total_members - failures >= math.ceil(.95 * universe_count)
 
 
-def collect(root=ROOT, now=None, workers=4):
+def resolve_membership(base, approved_membership, cache):
+    scope = base.get('scopeVersion')
+    if approved_membership is None and scope in ADJUSTED_SCOPES:
+        return stock_universe(base, cache)
+    history = base.get('dailyHistory', {})
+    if (scope != BAO_CLOSE_SCOPE or base.get('publicationApproved') is not True
+            or base.get('publishable') is not True or base.get('availableMetrics') != ['ma20', 'ma50']
+            or base.get('membershipDate') != base['asOf'] or history.get('cutoff') != base['asOf']
+            or history.get('provider') != 'BaoStock' or history.get('adjustment') != 'qfq'):
+        raise ValueError('Verified adjusted previous-close universe is required; no implicit MA50 upgrade')
+    n = base['universeCount']
+    industries = {row['industry'] for row in base['rows']}
+    if (not isinstance(approved_membership, list)
+            or not math.ceil(.95 * n) <= len(approved_membership) <= n
+            or len(industries) != 86
+            or {stock.get('industry') for stock in approved_membership} != industries):
+        raise ValueError('Approved private prior-close membership is missing or incomplete')
+    return stock_universe(dict(base, dailyHistory=dict(stockCount=len(approved_membership),
+                                                        sourceStocks=approved_membership)), cache)
+
+
+def collect(root=ROOT, now=None, workers=4, *, approved_membership=None, evidence_root=None):
+    """Collect lunchtime quotes using a verified close and, for BaoStock, approved private members."""
     root = Path(root)
     started = (now or dt.datetime.now(ZONE)).astimezone(ZONE)
     calendar = load_calendar(root/'market-trading-calendar.json', started.year, allow_fetch=False)
@@ -187,9 +210,7 @@ def collect(root=ROOT, now=None, workers=4):
     prior = expected_close(started, calendar)
     validate_snapshot(base, prior)
     require_publishable(base)
-    if base.get('scopeVersion') not in ADJUSTED_SCOPES:
-        raise ValueError('Verified adjusted previous-close universe is required; no implicit MA50 upgrade')
-    stocks = stock_universe(base, root/'output'/'public-breadth-cache')
+    stocks = resolve_membership(base, approved_membership, root/'output'/'public-breadth-cache')
     import requests
     with requests.Session() as session:
         session.headers.update({'User-Agent': 'Mozilla/5.0'})
@@ -204,7 +225,8 @@ def collect(root=ROOT, now=None, workers=4):
     if abs(n/base['universeCount']-1) > .05:
         raise ValueError('Unexpected universe size change')
     # Separate evidence directory per run. No shared qfq daily cache is read/written.
-    archive = root/'output'/'midday-evidence'/started.strftime('%Y%m%dT%H%M%S%f')
+    evidence = Path(evidence_root) if evidence_root is not None else root/'output'/'midday-evidence'
+    archive = evidence/started.strftime('%Y%m%dT%H%M%S%f')
     archive.mkdir(parents=True, exist_ok=False)
     atomic_json(archive/'quotes.json', quotes)
     atomic_json(archive/'overview.json', overview)
