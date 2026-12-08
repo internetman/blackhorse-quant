@@ -24,7 +24,7 @@ function fixture(rounds,cached) {
     if(i===0)await first;
     const v=rounds[Math.floor(i/5)]?.[i%5];
     return {ok:!!v,json:async()=>v};
-  },document:{getElementById:id=>id==='refreshBtn'?{addEventListener:(_,fn)=>handlers.manual=fn}:{}},setInterval:fn=>handlers.timer=fn,ResizeObserver:class{observe(){}},localStorage:{getItem:()=>JSON.stringify(cached),setItem:()=>{}}};
+  },document:{getElementById:id=>id==='refreshBtn'?{addEventListener:(_,fn)=>handlers.manual=fn}:{querySelector:()=>null}},setInterval:fn=>handlers.timer=fn,ResizeObserver:class{observe(){}},localStorage:{getItem:()=>JSON.stringify(cached),setItem:()=>{}}};
   ctx.window=ctx; vm.createContext(ctx);
   vm.runInContext(fs.readFileSync('market-weather.js','utf8'),ctx);
   vm.runInContext(source,ctx);
@@ -34,7 +34,7 @@ function fixture(rounds,cached) {
   const overlap=fixture([round(status('08:00','ok'),null),round(status('08:30','failed')),round(status('08:45','ok'))]);
   overlap.manual();const queued=overlap.timer();
   await halt();
-  assert.equal(overlap.fetches(),3,'scheduled and manual triggers should wait behind the pending initial refresh');
+  assert.equal(overlap.fetches(),5,'current close starts alongside metadata while repeated refresh triggers wait');
   overlap.release();await queued;
   assert.equal(overlap.fetches(),10,'piled-up triggers should coalesce into one follow-up');
   assert.equal(overlap.last().attempt.status,'failed');

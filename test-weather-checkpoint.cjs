@@ -37,7 +37,7 @@ const quote=(day='2026-11-27')=>({asOf:day,updatedAt:day+'T14:10:00+08:00',barSt
  assert.equal(cold.hooks.state().data,undefined,'invalid breadth must not become a close snapshot');
  assert.equal(cold.hooks.state().liveParticipation.asOf,'2026-11-27','valid participation survives invalid breadth');
  assert(cold.html().includes('当日市场参与度'));assert(cold.html().includes('暂无收盘天气判断'));
- const delayed=harness();delayed.hooks.set(close);delayed.hooks.stubRender();let releaseCalendar,releaseStatus;
+ const delayed=harness();delayed.hooks.set({...close,asOf:'2026-11-25'});delayed.hooks.stubRender();let releaseCalendar,releaseStatus;
  delayed.ctx.fetch=async url=>{
   if(url==='/market-breadth-archive.json')return new Promise(()=>{});
   if(url==='/market-trading-calendar.json')return new Promise(resolve=>releaseCalendar=()=>resolve({ok:true,json:async()=>calendar}));
@@ -45,6 +45,7 @@ const quote=(day='2026-11-27')=>({asOf:day,updatedAt:day+'T14:10:00+08:00',barSt
   return {ok:url==='/market-breadth.json',json:async()=>close};
  };
  const pending=delayed.hooks.refresh();await new Promise(r=>setImmediate(r));
+ assert.equal(delayed.hooks.state().data.asOf,close.asOf,'latest close displays while metadata is pending');
  assert(delayed.hooks.weather().includes('正在核验收盘状态'));
  releaseCalendar();await new Promise(r=>setImmediate(r));assert(delayed.hooks.weather().includes('正在核验收盘状态'),'calendar alone does not finish status checkpoint');
  releaseStatus();await pending;assert(delayed.hooks.state().checkpoint.settled);assert(!delayed.hooks.weather().includes('正在核验收盘状态'));
