@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scopeVersion": "qfq-shsz-baostock-v1",
-  "asOf": "2026-12-07",
+  "asOf": "2026-12-08",
   "barStatus": "completed",
   "availableMetrics": [
     "ma20",
@@ -22,121 +22,122 @@
     "2026-12-02",
     "2026-12-03",
     "2026-12-04",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-08"
   ],
   "universeCount": 5223,
   "universeLabel": "沪深A股",
   "excludedMarkets": [
     "北交所"
   ],
-  "latestHistoryCount": 5109,
-  "coveragePct": 97.817346,
+  "latestHistoryCount": 5108,
+  "coveragePct": 97.7982,
   "source": "BaoStock 日线收益率复权，SCKD 逐股收盘交叉核验，腾讯五指数日线",
   "method": "同日冻结沪深名单；BaoStock完整连续交易日原生close/preclose涨跌幅复权，末日原价定锚；严格收盘大于MA；历史停牌日保留提供商原生收盘，统计日零量/停牌剔除；市场分母固定，行业低于95%留空；当前名单回看存在存续样本偏差；不拼接旧scope历史。 代表性除权及普通样本逐日核对 BaoStock 原生复权形状。",
-  "membershipDate": "2026-12-07",
+  "membershipDate": "2026-12-08",
   "independentScopeSource": "SCKD exact-date stock_daily_data_by_industry_and_date; 86 source industries",
-  "generatedAt": "2026-12-08T14:19:55+08:00",
+  "generatedAt": "2026-12-08T18:25:59+08:00",
   "dateStart": "2026-11-17",
-  "dateEnd": "2026-12-07",
-  "expectedCloseDate": "2026-12-07",
-  "historyCount": 5109,
+  "dateEnd": "2026-12-08",
+  "expectedCloseDate": "2026-12-08",
+  "historyCount": 5108,
   "market": [
     {
       "date": "2026-11-17",
-      "n": 5105,
+      "n": 5104,
       "up": 1185,
-      "down": 3803,
+      "down": 3802,
       "flat": 117,
       "ma20": {
-        "valid": 5105,
+        "valid": 5104,
         "above": 922,
         "eligible": 5223,
         "pct": 18.06,
         "insufficientCoverage": false
       },
       "ma50": {
-        "valid": 5105,
+        "valid": 5104,
         "above": 760,
         "eligible": 5223,
         "pct": 14.89,
         "insufficientCoverage": false
       },
-      "upPct": 23.21,
-      "downPct": 74.5,
-      "median": -1.408451,
-      "p25": -2.968863,
+      "upPct": 23.22,
+      "downPct": 74.49,
+      "median": -1.408038,
+      "p25": -2.967889,
       "p75": 0.0,
-      "mean": -1.581621
+      "mean": -1.580692
     },
     {
       "date": "2026-11-18",
-      "n": 5105,
+      "n": 5104,
       "up": 1257,
-      "down": 3731,
+      "down": 3730,
       "flat": 117,
       "ma20": {
-        "valid": 5105,
+        "valid": 5104,
         "above": 789,
         "eligible": 5223,
         "pct": 15.46,
         "insufficientCoverage": false
       },
       "ma50": {
-        "valid": 5105,
+        "valid": 5104,
         "above": 652,
         "eligible": 5223,
         "pct": 12.77,
         "insufficientCoverage": false
       },
-      "upPct": 24.62,
-      "downPct": 73.09,
-      "median": -1.146789,
-      "p25": -2.23066,
+      "upPct": 24.63,
+      "downPct": 73.08,
+      "median": -1.146557,
+      "p25": -2.231522,
       "p75": 0.0,
-      "mean": -1.020664
+      "mean": -1.020559
     },
     {
       "date": "2026-11-19",
-      "n": 5105,
+      "n": 5104,
       "up": 620,
-      "down": 4438,
+      "down": 4437,
       "flat": 47,
       "ma20": {
-        "valid": 5105,
+        "valid": 5104,
         "above": 602,
         "eligible": 5223,
         "pct": 11.79,
         "insufficientCoverage": false
       },
       "ma50": {
-        "valid": 5105,
+        "valid": 5104,
         "above": 543,
         "eligible": 5223,
         "pct": 10.64,
         "insufficientCoverage": false
       },
-      "upPct": 12.14,
+      "upPct": 12.15,
       "downPct": 86.93,
-      "median": -2.44898,
-      "p25": -3.766667,
-      "p75": -1.087386,
-      "mean": -2.452487
+      "median": -2.448818,
+      "p25": -3.766287,
+      "p75": -1.087082,
+      "mean": -2.45221
     },
     {
       "date": "2026-11-20",
-      "n": 5104,
+      "n": 5103,
       "up": 290,
-      "down": 4792,
+      "down": 4791,
       "flat": 22,
       "ma20": {
-        "valid": 5104,
+        "valid": 5103,
         "above": 420,
         "eligible": 5223,
         "pct": 8.23,
         "insufficientCoverage": false
       },
       "ma50": {
-        "valid": 5104,
+        "valid": 5103,
         "above": 426,
         "eligible": 5223,
         "pct": 8.35,
@@ -145,79 +146,79 @@
       "upPct": 5.68,
       "downPct": 93.89,
       "median": -5.084746,
-      "p25": -6.682949,
-      "p75": -3.072883,
-      "mean": -4.73408
+      "p25": -6.683871,
+      "p75": -3.072479,
+      "mean": -4.733862
     },
     {
       "date": "2026-11-23",
-      "n": 5101,
-      "up": 4200,
+      "n": 5100,
+      "up": 4199,
       "down": 774,
       "flat": 127,
       "ma20": {
-        "valid": 5101,
+        "valid": 5100,
         "above": 489,
         "eligible": 5223,
         "pct": 9.59,
         "insufficientCoverage": false
       },
       "ma50": {
-        "valid": 5101,
+        "valid": 5100,
         "above": 524,
         "eligible": 5223,
         "pct": 10.27,
         "insufficientCoverage": false
       },
-      "upPct": 82.34,
-      "downPct": 15.17,
-      "median": 2.298851,
+      "upPct": 82.33,
+      "downPct": 15.18,
+      "median": 2.298137,
       "p25": 0.647249,
-      "p75": 4.265403,
-      "mean": 2.765387
+      "p75": 4.26558,
+      "mean": 2.765129
     },
     {
       "date": "2026-11-24",
-      "n": 5107,
+      "n": 5106,
       "up": 1805,
-      "down": 3188,
+      "down": 3187,
       "flat": 114,
       "ma20": {
-        "valid": 5107,
+        "valid": 5106,
         "above": 524,
         "eligible": 5223,
         "pct": 10.26,
         "insufficientCoverage": false
       },
       "ma50": {
-        "valid": 5107,
+        "valid": 5106,
         "above": 545,
         "eligible": 5223,
         "pct": 10.67,
         "insufficientCoverage": false
       },
-      "upPct": 35.34,
+      "upPct": 35.35,
       "downPct": 62.42,
-      "median": -0.66586,
-      "p25": -1.623047,
-      "p75": 0.729245,
-      "mean": -0.087381
+      "median": -0.665852,
+      "p25": -1.622444,
+      "p75": 0.729967,
+      "mean": -0.087069
     },
     {
       "date": "2026-11-25",
-      "n": 5104,
+      "n": 5103,
       "up": 562,
-      "down": 4481,
+      "down": 4480,
       "flat": 61,
       "ma20": {
-        "valid": 5104,
+        "valid": 5103,
         "above": 352,
         "eligible": 5223,
         "pct": 6.9,
         "insufficientCoverage": false
       },
       "ma50": {
-        "valid": 5104,
+        "valid": 5103,
         "above": 417,
         "eligible": 5223,
         "pct": 8.17,
@@ -225,80 +226,80 @@
       },
       "upPct": 11.01,
       "downPct": 87.79,
-      "median": -3.635109,
-      "p25": -5.65469,
-      "p75": -1.451248,
-      "mean": -3.517953
+      "median": -3.633855,
+      "p25": -5.6548,
+      "p75": -1.45059,
+      "mean": -3.517787
     },
     {
       "date": "2026-11-26",
-      "n": 5109,
-      "up": 1667,
+      "n": 5108,
+      "up": 1666,
       "down": 3279,
       "flat": 163,
       "ma20": {
-        "valid": 5109,
+        "valid": 5108,
         "above": 386,
         "eligible": 5223,
         "pct": 7.56,
         "insufficientCoverage": false
       },
       "ma50": {
-        "valid": 5109,
+        "valid": 5108,
         "above": 424,
         "eligible": 5223,
         "pct": 8.3,
         "insufficientCoverage": false
       },
-      "upPct": 32.63,
-      "downPct": 64.18,
-      "median": -0.740741,
-      "p25": -1.902246,
-      "p75": 0.598592,
-      "mean": -0.482355
+      "upPct": 32.62,
+      "downPct": 64.19,
+      "median": -0.741107,
+      "p25": -1.902371,
+      "p75": 0.595192,
+      "mean": -0.482605
     },
     {
       "date": "2026-11-27",
-      "n": 5107,
-      "up": 4913,
+      "n": 5106,
+      "up": 4912,
       "down": 181,
       "flat": 13,
       "ma20": {
-        "valid": 5107,
+        "valid": 5106,
         "above": 961,
         "eligible": 5223,
         "pct": 18.82,
         "insufficientCoverage": false
       },
       "ma50": {
-        "valid": 5107,
+        "valid": 5106,
         "above": 706,
         "eligible": 5223,
-        "pct": 13.82,
+        "pct": 13.83,
         "insufficientCoverage": false
       },
       "upPct": 96.2,
       "downPct": 3.54,
-      "median": 6.701389,
-      "p25": 4.11643,
+      "median": 6.701695,
+      "p25": 4.116327,
       "p75": 9.917355,
-      "mean": 7.107815
+      "mean": 7.108089
     },
     {
       "date": "2026-11-30",
-      "n": 5109,
-      "up": 4493,
+      "n": 5108,
+      "up": 4492,
       "down": 522,
       "flat": 94,
       "ma20": {
-        "valid": 5109,
+        "valid": 5108,
         "above": 1872,
         "eligible": 5223,
-        "pct": 36.64,
+        "pct": 36.65,
         "insufficientCoverage": false
       },
       "ma50": {
-        "valid": 5109,
+        "valid": 5108,
         "above": 1006,
         "eligible": 5223,
         "pct": 19.69,
@@ -306,145 +307,172 @@
       },
       "upPct": 87.94,
       "downPct": 10.22,
-      "median": 2.800659,
+      "median": 2.800106,
       "p25": 1.111111,
-      "p75": 5.05618,
-      "mean": 3.539323
+      "p75": 5.054295,
+      "mean": 3.538704
     },
     {
       "date": "2026-12-01",
-      "n": 5104,
+      "n": 5103,
       "up": 1472,
-      "down": 3497,
+      "down": 3496,
       "flat": 135,
       "ma20": {
-        "valid": 5104,
+        "valid": 5103,
         "above": 1592,
         "eligible": 5223,
-        "pct": 31.19,
+        "pct": 31.2,
         "insufficientCoverage": false
       },
       "ma50": {
-        "valid": 5104,
+        "valid": 5103,
         "above": 895,
         "eligible": 5223,
         "pct": 17.54,
         "insufficientCoverage": false
       },
-      "upPct": 28.84,
+      "upPct": 28.85,
       "downPct": 68.51,
-      "median": -0.981393,
-      "p25": -2.488794,
-      "p75": 0.306202,
-      "mean": -0.956752
+      "median": -0.980912,
+      "p25": -2.487257,
+      "p75": 0.306594,
+      "mean": -0.956017
     },
     {
       "date": "2026-12-02",
-      "n": 5105,
-      "up": 3429,
+      "n": 5104,
+      "up": 3428,
       "down": 1508,
       "flat": 168,
       "ma20": {
-        "valid": 5105,
+        "valid": 5104,
         "above": 2023,
         "eligible": 5223,
-        "pct": 39.63,
+        "pct": 39.64,
         "insufficientCoverage": false
       },
       "ma50": {
-        "valid": 5105,
+        "valid": 5104,
         "above": 1012,
         "eligible": 5223,
-        "pct": 19.82,
+        "pct": 19.83,
         "insufficientCoverage": false
       },
-      "upPct": 67.17,
-      "downPct": 29.54,
-      "median": 0.8726,
-      "p25": -0.331675,
-      "p75": 2.330294,
-      "mean": 1.268983
+      "upPct": 67.16,
+      "downPct": 29.55,
+      "median": 0.872554,
+      "p25": -0.332368,
+      "p75": 2.331101,
+      "mean": 1.269052
     },
     {
       "date": "2026-12-03",
-      "n": 5105,
-      "up": 3306,
+      "n": 5104,
+      "up": 3305,
       "down": 1639,
       "flat": 160,
       "ma20": {
-        "valid": 5105,
+        "valid": 5104,
         "above": 2599,
         "eligible": 5223,
-        "pct": 50.91,
+        "pct": 50.92,
         "insufficientCoverage": false
       },
       "ma50": {
-        "valid": 5105,
+        "valid": 5104,
         "above": 1102,
         "eligible": 5223,
         "pct": 21.59,
         "insufficientCoverage": false
       },
-      "upPct": 64.76,
+      "upPct": 64.75,
       "downPct": 32.11,
-      "median": 0.619469,
+      "median": 0.618949,
       "p25": -0.440529,
       "p75": 1.826484,
-      "mean": 0.755981
+      "mean": 0.755916
     },
     {
       "date": "2026-12-04",
-      "n": 5108,
+      "n": 5107,
       "up": 441,
-      "down": 4647,
+      "down": 4646,
       "flat": 20,
       "ma20": {
-        "valid": 5108,
+        "valid": 5107,
         "above": 1316,
         "eligible": 5223,
-        "pct": 25.76,
+        "pct": 25.77,
         "insufficientCoverage": false
       },
       "ma50": {
-        "valid": 5108,
+        "valid": 5107,
         "above": 788,
         "eligible": 5223,
         "pct": 15.43,
         "insufficientCoverage": false
       },
-      "upPct": 8.63,
+      "upPct": 8.64,
       "downPct": 90.97,
-      "median": -4.206978,
-      "p25": -5.755209,
-      "p75": -2.467868,
-      "mean": -3.9305
+      "median": -4.206836,
+      "p25": -5.754145,
+      "p75": -2.466601,
+      "mean": -3.929618
     },
     {
       "date": "2026-12-07",
-      "n": 5109,
+      "n": 5108,
       "up": 1518,
-      "down": 3461,
+      "down": 3460,
       "flat": 130,
       "ma20": {
-        "valid": 5109,
+        "valid": 5108,
         "above": 1104,
         "eligible": 5223,
         "pct": 21.61,
         "insufficientCoverage": false
       },
       "ma50": {
-        "valid": 5109,
+        "valid": 5108,
         "above": 761,
         "eligible": 5223,
         "pct": 14.9,
         "insufficientCoverage": false
       },
-      "upPct": 29.71,
+      "upPct": 29.72,
       "downPct": 67.74,
-      "median": -1.458886,
+      "median": -1.45937,
       "p25": -3.409091,
-      "p75": 0.457666,
-      "mean": -1.402719
+      "p75": 0.457928,
+      "mean": -1.402725
+    },
+    {
+      "date": "2026-12-08",
+      "n": 5108,
+      "up": 4773,
+      "down": 303,
+      "flat": 32,
+      "ma20": {
+        "valid": 5108,
+        "above": 2357,
+        "eligible": 5223,
+        "pct": 46.14,
+        "insufficientCoverage": false
+      },
+      "ma50": {
+        "valid": 5108,
+        "above": 1039,
+        "eligible": 5223,
+        "pct": 20.34,
+        "insufficientCoverage": false
+      },
+      "upPct": 93.44,
+      "downPct": 5.93,
+      "median": 3.412302,
+      "p25": 2.014839,
+      "p75": 4.833161,
+      "mean": 3.501082
     }
   ],
   "rows": [
@@ -795,13 +823,36 @@
           },
           "upPct": 21.21,
           "downPct": 78.79
+        },
+        {
+          "date": "2026-12-08",
+          "n": 33,
+          "up": 32,
+          "down": 1,
+          "flat": 0,
+          "ma20": {
+            "valid": 33,
+            "above": 17,
+            "eligible": 33,
+            "pct": 51.52,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 33,
+            "above": 8,
+            "eligible": 33,
+            "pct": 24.24,
+            "insufficientCoverage": false
+          },
+          "upPct": 96.97,
+          "downPct": 3.03
         }
       ],
-      "latest": 27.27,
-      "avg5": 35.15,
-      "slope5": 23.03,
+      "latest": 51.52,
+      "avg5": 40.0,
+      "slope5": 24.85,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -1151,13 +1202,36 @@
           },
           "upPct": 11.2,
           "downPct": 88.38
+        },
+        {
+          "date": "2026-12-08",
+          "n": 241,
+          "up": 235,
+          "down": 6,
+          "flat": 0,
+          "ma20": {
+            "valid": 241,
+            "above": 121,
+            "eligible": 242,
+            "pct": 50.21,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 241,
+            "above": 41,
+            "eligible": 242,
+            "pct": 17.01,
+            "insufficientCoverage": false
+          },
+          "upPct": 97.51,
+          "downPct": 2.49
         }
       ],
-      "latest": 19.09,
-      "avg5": 41.494,
-      "slope5": 24.816,
+      "latest": 50.21,
+      "avg5": 43.404,
+      "slope5": 20.004000000000005,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -1507,13 +1581,36 @@
           },
           "upPct": 63.64,
           "downPct": 31.82
+        },
+        {
+          "date": "2026-12-08",
+          "n": 66,
+          "up": 64,
+          "down": 1,
+          "flat": 1,
+          "ma20": {
+            "valid": 66,
+            "above": 31,
+            "eligible": 66,
+            "pct": 46.97,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 66,
+            "above": 17,
+            "eligible": 66,
+            "pct": 25.76,
+            "insufficientCoverage": false
+          },
+          "upPct": 96.97,
+          "downPct": 1.52
         }
       ],
-      "latest": 21.21,
-      "avg5": 16.062,
-      "slope5": 0.9100000000000037,
+      "latest": 46.97,
+      "avg5": 23.334,
+      "slope5": 9.09,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -1863,13 +1960,36 @@
           },
           "upPct": 16.78,
           "downPct": 82.52
+        },
+        {
+          "date": "2026-12-08",
+          "n": 143,
+          "up": 134,
+          "down": 9,
+          "flat": 0,
+          "ma20": {
+            "valid": 143,
+            "above": 98,
+            "eligible": 143,
+            "pct": 68.53,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 143,
+            "above": 38,
+            "eligible": 143,
+            "pct": 26.57,
+            "insufficientCoverage": false
+          },
+          "upPct": 93.71,
+          "downPct": 6.29
         }
       ],
-      "latest": 36.36,
-      "avg5": 50.76800000000001,
-      "slope5": 33.14600000000001,
+      "latest": 68.53,
+      "avg5": 58.879999999999995,
+      "slope5": 36.922,
       "days70": 1,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -2219,13 +2339,36 @@
           },
           "upPct": 20.45,
           "downPct": 77.27
+        },
+        {
+          "date": "2026-12-08",
+          "n": 44,
+          "up": 41,
+          "down": 3,
+          "flat": 0,
+          "ma20": {
+            "valid": 44,
+            "above": 23,
+            "eligible": 44,
+            "pct": 52.27,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 44,
+            "above": 10,
+            "eligible": 44,
+            "pct": 22.73,
+            "insufficientCoverage": false
+          },
+          "upPct": 93.18,
+          "downPct": 6.82
         }
       ],
-      "latest": 22.73,
-      "avg5": 38.17999999999999,
-      "slope5": 19.08799999999999,
+      "latest": 52.27,
+      "avg5": 41.362,
+      "slope5": 17.726,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -2575,13 +2718,36 @@
           },
           "upPct": 3.45,
           "downPct": 94.83
+        },
+        {
+          "date": "2026-12-08",
+          "n": 58,
+          "up": 56,
+          "down": 2,
+          "flat": 0,
+          "ma20": {
+            "valid": 58,
+            "above": 37,
+            "eligible": 58,
+            "pct": 63.79,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 58,
+            "above": 13,
+            "eligible": 58,
+            "pct": 22.41,
+            "insufficientCoverage": false
+          },
+          "upPct": 96.55,
+          "downPct": 3.45
         }
       ],
-      "latest": 24.14,
-      "avg5": 53.794,
-      "slope5": 39.309999999999995,
+      "latest": 63.79,
+      "avg5": 57.242,
+      "slope5": 34.482,
       "days70": 1,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -2931,13 +3097,36 @@
           },
           "upPct": 100.0,
           "downPct": 0.0
+        },
+        {
+          "date": "2026-12-08",
+          "n": 5,
+          "up": 4,
+          "down": 1,
+          "flat": 0,
+          "ma20": {
+            "valid": 5,
+            "above": 5,
+            "eligible": 5,
+            "pct": 100.0,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 5,
+            "above": 5,
+            "eligible": 5,
+            "pct": 100.0,
+            "insufficientCoverage": false
+          },
+          "upPct": 80.0,
+          "downPct": 20.0
         }
       ],
       "latest": 100.0,
       "avg5": 92.0,
-      "slope5": 24.0,
-      "days70": 8,
-      "daysTotal": 15,
+      "slope5": 16.0,
+      "days70": 9,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -2945,199 +3134,38 @@
       "series": [
         {
           "date": "2026-11-17",
-          "n": 74,
+          "n": 73,
           "up": 9,
-          "down": 61,
+          "down": 60,
           "flat": 4,
           "ma20": {
-            "valid": 74,
+            "valid": 73,
             "above": 5,
             "eligible": 75,
-            "pct": 6.76,
+            "pct": 6.85,
             "insufficientCoverage": false
           },
           "ma50": {
-            "valid": 74,
+            "valid": 73,
             "above": 7,
             "eligible": 75,
-            "pct": 9.46,
+            "pct": 9.59,
             "insufficientCoverage": false
           },
-          "upPct": 12.16,
-          "downPct": 82.43
+          "upPct": 12.33,
+          "downPct": 82.19
         },
         {
           "date": "2026-11-18",
-          "n": 74,
-          "up": 11,
-          "down": 63,
-          "flat": 0,
-          "ma20": {
-            "valid": 74,
-            "above": 4,
-            "eligible": 75,
-            "pct": 5.41,
-            "insufficientCoverage": false
-          },
-          "ma50": {
-            "valid": 74,
-            "above": 4,
-            "eligible": 75,
-            "pct": 5.41,
-            "insufficientCoverage": false
-          },
-          "upPct": 14.86,
-          "downPct": 85.14
-        },
-        {
-          "date": "2026-11-19",
-          "n": 74,
-          "up": 9,
-          "down": 64,
-          "flat": 1,
-          "ma20": {
-            "valid": 74,
-            "above": 4,
-            "eligible": 75,
-            "pct": 5.41,
-            "insufficientCoverage": false
-          },
-          "ma50": {
-            "valid": 74,
-            "above": 3,
-            "eligible": 75,
-            "pct": 4.05,
-            "insufficientCoverage": false
-          },
-          "upPct": 12.16,
-          "downPct": 86.49
-        },
-        {
-          "date": "2026-11-20",
-          "n": 74,
-          "up": 3,
-          "down": 71,
-          "flat": 0,
-          "ma20": {
-            "valid": 74,
-            "above": 2,
-            "eligible": 75,
-            "pct": 2.7,
-            "insufficientCoverage": false
-          },
-          "ma50": {
-            "valid": 74,
-            "above": 2,
-            "eligible": 75,
-            "pct": 2.7,
-            "insufficientCoverage": false
-          },
-          "upPct": 4.05,
-          "downPct": 95.95
-        },
-        {
-          "date": "2026-11-23",
-          "n": 74,
-          "up": 63,
-          "down": 9,
-          "flat": 2,
-          "ma20": {
-            "valid": 74,
-            "above": 2,
-            "eligible": 75,
-            "pct": 2.7,
-            "insufficientCoverage": false
-          },
-          "ma50": {
-            "valid": 74,
-            "above": 2,
-            "eligible": 75,
-            "pct": 2.7,
-            "insufficientCoverage": false
-          },
-          "upPct": 85.14,
-          "downPct": 12.16
-        },
-        {
-          "date": "2026-11-24",
-          "n": 74,
-          "up": 28,
-          "down": 43,
-          "flat": 3,
-          "ma20": {
-            "valid": 74,
-            "above": 3,
-            "eligible": 75,
-            "pct": 4.05,
-            "insufficientCoverage": false
-          },
-          "ma50": {
-            "valid": 74,
-            "above": 3,
-            "eligible": 75,
-            "pct": 4.05,
-            "insufficientCoverage": false
-          },
-          "upPct": 37.84,
-          "downPct": 58.11
-        },
-        {
-          "date": "2026-11-25",
-          "n": 74,
-          "up": 4,
-          "down": 70,
-          "flat": 0,
-          "ma20": {
-            "valid": 74,
-            "above": 2,
-            "eligible": 75,
-            "pct": 2.7,
-            "insufficientCoverage": false
-          },
-          "ma50": {
-            "valid": 74,
-            "above": 2,
-            "eligible": 75,
-            "pct": 2.7,
-            "insufficientCoverage": false
-          },
-          "upPct": 5.41,
-          "downPct": 94.59
-        },
-        {
-          "date": "2026-11-26",
-          "n": 74,
-          "up": 20,
-          "down": 52,
-          "flat": 2,
-          "ma20": {
-            "valid": 74,
-            "above": 1,
-            "eligible": 75,
-            "pct": 1.35,
-            "insufficientCoverage": false
-          },
-          "ma50": {
-            "valid": 74,
-            "above": 2,
-            "eligible": 75,
-            "pct": 2.7,
-            "insufficientCoverage": false
-          },
-          "upPct": 27.03,
-          "downPct": 70.27
-        },
-        {
-          "date": "2026-11-27",
           "n": 73,
-          "up": 72,
-          "down": 1,
+          "up": 11,
+          "down": 62,
           "flat": 0,
           "ma20": {
             "valid": 73,
-            "above": 6,
+            "above": 4,
             "eligible": 75,
-            "pct": 8.22,
+            "pct": 5.48,
             "insufficientCoverage": false
           },
           "ma50": {
@@ -3147,153 +3175,337 @@
             "pct": 5.48,
             "insufficientCoverage": false
           },
-          "upPct": 98.63,
-          "downPct": 1.37
+          "upPct": 15.07,
+          "downPct": 84.93
         },
         {
-          "date": "2026-11-30",
-          "n": 74,
-          "up": 70,
-          "down": 3,
+          "date": "2026-11-19",
+          "n": 73,
+          "up": 9,
+          "down": 63,
           "flat": 1,
           "ma20": {
-            "valid": 74,
-            "above": 16,
+            "valid": 73,
+            "above": 4,
             "eligible": 75,
-            "pct": 21.62,
+            "pct": 5.48,
             "insufficientCoverage": false
           },
           "ma50": {
-            "valid": 74,
-            "above": 6,
+            "valid": 73,
+            "above": 3,
             "eligible": 75,
-            "pct": 8.11,
+            "pct": 4.11,
             "insufficientCoverage": false
           },
-          "upPct": 94.59,
-          "downPct": 4.05
+          "upPct": 12.33,
+          "downPct": 86.3
         },
         {
-          "date": "2026-12-01",
-          "n": 74,
-          "up": 8,
-          "down": 65,
-          "flat": 1,
-          "ma20": {
-            "valid": 74,
-            "above": 13,
-            "eligible": 75,
-            "pct": 17.57,
-            "insufficientCoverage": false
-          },
-          "ma50": {
-            "valid": 74,
-            "above": 5,
-            "eligible": 75,
-            "pct": 6.76,
-            "insufficientCoverage": false
-          },
-          "upPct": 10.81,
-          "downPct": 87.84
-        },
-        {
-          "date": "2026-12-02",
-          "n": 74,
-          "up": 57,
-          "down": 15,
-          "flat": 2,
-          "ma20": {
-            "valid": 74,
-            "above": 13,
-            "eligible": 75,
-            "pct": 17.57,
-            "insufficientCoverage": false
-          },
-          "ma50": {
-            "valid": 74,
-            "above": 5,
-            "eligible": 75,
-            "pct": 6.76,
-            "insufficientCoverage": false
-          },
-          "upPct": 77.03,
-          "downPct": 20.27
-        },
-        {
-          "date": "2026-12-03",
-          "n": 74,
-          "up": 38,
-          "down": 34,
-          "flat": 2,
-          "ma20": {
-            "valid": 74,
-            "above": 14,
-            "eligible": 75,
-            "pct": 18.92,
-            "insufficientCoverage": false
-          },
-          "ma50": {
-            "valid": 74,
-            "above": 6,
-            "eligible": 75,
-            "pct": 8.11,
-            "insufficientCoverage": false
-          },
-          "upPct": 51.35,
-          "downPct": 45.95
-        },
-        {
-          "date": "2026-12-04",
-          "n": 74,
-          "up": 4,
+          "date": "2026-11-20",
+          "n": 73,
+          "up": 3,
           "down": 70,
           "flat": 0,
           "ma20": {
-            "valid": 74,
-            "above": 8,
+            "valid": 73,
+            "above": 2,
             "eligible": 75,
-            "pct": 10.81,
+            "pct": 2.74,
             "insufficientCoverage": false
           },
           "ma50": {
-            "valid": 74,
-            "above": 3,
+            "valid": 73,
+            "above": 2,
             "eligible": 75,
-            "pct": 4.05,
+            "pct": 2.74,
             "insufficientCoverage": false
           },
-          "upPct": 5.41,
-          "downPct": 94.59
+          "upPct": 4.11,
+          "downPct": 95.89
+        },
+        {
+          "date": "2026-11-23",
+          "n": 73,
+          "up": 62,
+          "down": 9,
+          "flat": 2,
+          "ma20": {
+            "valid": 73,
+            "above": 2,
+            "eligible": 75,
+            "pct": 2.74,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 73,
+            "above": 2,
+            "eligible": 75,
+            "pct": 2.74,
+            "insufficientCoverage": false
+          },
+          "upPct": 84.93,
+          "downPct": 12.33
+        },
+        {
+          "date": "2026-11-24",
+          "n": 73,
+          "up": 28,
+          "down": 42,
+          "flat": 3,
+          "ma20": {
+            "valid": 73,
+            "above": 3,
+            "eligible": 75,
+            "pct": 4.11,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 73,
+            "above": 3,
+            "eligible": 75,
+            "pct": 4.11,
+            "insufficientCoverage": false
+          },
+          "upPct": 38.36,
+          "downPct": 57.53
+        },
+        {
+          "date": "2026-11-25",
+          "n": 73,
+          "up": 4,
+          "down": 69,
+          "flat": 0,
+          "ma20": {
+            "valid": 73,
+            "above": 2,
+            "eligible": 75,
+            "pct": 2.74,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 73,
+            "above": 2,
+            "eligible": 75,
+            "pct": 2.74,
+            "insufficientCoverage": false
+          },
+          "upPct": 5.48,
+          "downPct": 94.52
+        },
+        {
+          "date": "2026-11-26",
+          "n": 73,
+          "up": 19,
+          "down": 52,
+          "flat": 2,
+          "ma20": {
+            "valid": 73,
+            "above": 1,
+            "eligible": 75,
+            "pct": 1.37,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 73,
+            "above": 2,
+            "eligible": 75,
+            "pct": 2.74,
+            "insufficientCoverage": false
+          },
+          "upPct": 26.03,
+          "downPct": 71.23
+        },
+        {
+          "date": "2026-11-27",
+          "n": 72,
+          "up": 71,
+          "down": 1,
+          "flat": 0,
+          "ma20": {
+            "valid": 72,
+            "above": 6,
+            "eligible": 75,
+            "pct": 8.33,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 72,
+            "above": 4,
+            "eligible": 75,
+            "pct": 5.56,
+            "insufficientCoverage": false
+          },
+          "upPct": 98.61,
+          "downPct": 1.39
+        },
+        {
+          "date": "2026-11-30",
+          "n": 73,
+          "up": 69,
+          "down": 3,
+          "flat": 1,
+          "ma20": {
+            "valid": 73,
+            "above": 16,
+            "eligible": 75,
+            "pct": 21.92,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 73,
+            "above": 6,
+            "eligible": 75,
+            "pct": 8.22,
+            "insufficientCoverage": false
+          },
+          "upPct": 94.52,
+          "downPct": 4.11
+        },
+        {
+          "date": "2026-12-01",
+          "n": 73,
+          "up": 8,
+          "down": 64,
+          "flat": 1,
+          "ma20": {
+            "valid": 73,
+            "above": 13,
+            "eligible": 75,
+            "pct": 17.81,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 73,
+            "above": 5,
+            "eligible": 75,
+            "pct": 6.85,
+            "insufficientCoverage": false
+          },
+          "upPct": 10.96,
+          "downPct": 87.67
+        },
+        {
+          "date": "2026-12-02",
+          "n": 73,
+          "up": 56,
+          "down": 15,
+          "flat": 2,
+          "ma20": {
+            "valid": 73,
+            "above": 13,
+            "eligible": 75,
+            "pct": 17.81,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 73,
+            "above": 5,
+            "eligible": 75,
+            "pct": 6.85,
+            "insufficientCoverage": false
+          },
+          "upPct": 76.71,
+          "downPct": 20.55
+        },
+        {
+          "date": "2026-12-03",
+          "n": 73,
+          "up": 37,
+          "down": 34,
+          "flat": 2,
+          "ma20": {
+            "valid": 73,
+            "above": 14,
+            "eligible": 75,
+            "pct": 19.18,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 73,
+            "above": 6,
+            "eligible": 75,
+            "pct": 8.22,
+            "insufficientCoverage": false
+          },
+          "upPct": 50.68,
+          "downPct": 46.58
+        },
+        {
+          "date": "2026-12-04",
+          "n": 73,
+          "up": 4,
+          "down": 69,
+          "flat": 0,
+          "ma20": {
+            "valid": 73,
+            "above": 8,
+            "eligible": 75,
+            "pct": 10.96,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 73,
+            "above": 3,
+            "eligible": 75,
+            "pct": 4.11,
+            "insufficientCoverage": false
+          },
+          "upPct": 5.48,
+          "downPct": 94.52
         },
         {
           "date": "2026-12-07",
-          "n": 74,
+          "n": 73,
           "up": 10,
-          "down": 59,
+          "down": 58,
           "flat": 5,
           "ma20": {
-            "valid": 74,
+            "valid": 73,
             "above": 7,
             "eligible": 75,
-            "pct": 9.46,
+            "pct": 9.59,
             "insufficientCoverage": false
           },
           "ma50": {
-            "valid": 74,
+            "valid": 73,
             "above": 4,
             "eligible": 75,
-            "pct": 5.41,
+            "pct": 5.48,
             "insufficientCoverage": false
           },
-          "upPct": 13.51,
-          "downPct": 79.73
+          "upPct": 13.7,
+          "downPct": 79.45
+        },
+        {
+          "date": "2026-12-08",
+          "n": 73,
+          "up": 70,
+          "down": 3,
+          "flat": 0,
+          "ma20": {
+            "valid": 73,
+            "above": 9,
+            "eligible": 75,
+            "pct": 12.33,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 73,
+            "above": 4,
+            "eligible": 75,
+            "pct": 5.48,
+            "insufficientCoverage": false
+          },
+          "upPct": 95.89,
+          "downPct": 4.11
         }
       ],
-      "latest": 9.46,
-      "avg5": 14.866000000000003,
-      "slope5": 7.278000000000004,
+      "latest": 12.33,
+      "avg5": 13.973999999999998,
+      "slope5": 3.5399999999999974,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -3643,13 +3855,36 @@
           },
           "upPct": 13.0,
           "downPct": 86.0
+        },
+        {
+          "date": "2026-12-08",
+          "n": 100,
+          "up": 97,
+          "down": 3,
+          "flat": 0,
+          "ma20": {
+            "valid": 100,
+            "above": 37,
+            "eligible": 101,
+            "pct": 37.0,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 100,
+            "above": 9,
+            "eligible": 101,
+            "pct": 9.0,
+            "insufficientCoverage": false
+          },
+          "upPct": 97.0,
+          "downPct": 3.0
         }
       ],
-      "latest": 15.0,
-      "avg5": 42.8,
-      "slope5": 19.999999999999996,
+      "latest": 37.0,
+      "avg5": 42.2,
+      "slope5": 13.600000000000001,
       "days70": 1,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -3999,13 +4234,36 @@
           },
           "upPct": 47.83,
           "downPct": 47.83
+        },
+        {
+          "date": "2026-12-08",
+          "n": 23,
+          "up": 21,
+          "down": 1,
+          "flat": 1,
+          "ma20": {
+            "valid": 23,
+            "above": 4,
+            "eligible": 23,
+            "pct": 17.39,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 23,
+            "above": 1,
+            "eligible": 23,
+            "pct": 4.35,
+            "insufficientCoverage": false
+          },
+          "upPct": 91.3,
+          "downPct": 4.35
         }
       ],
-      "latest": 8.7,
-      "avg5": 9.563999999999998,
-      "slope5": 7.823999999999998,
+      "latest": 17.39,
+      "avg5": 10.434000000000001,
+      "slope5": 6.956000000000001,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -4355,13 +4613,36 @@
           },
           "upPct": 43.9,
           "downPct": 51.22
+        },
+        {
+          "date": "2026-12-08",
+          "n": 82,
+          "up": 77,
+          "down": 5,
+          "flat": 0,
+          "ma20": {
+            "valid": 82,
+            "above": 49,
+            "eligible": 82,
+            "pct": 59.76,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 82,
+            "above": 23,
+            "eligible": 82,
+            "pct": 28.05,
+            "insufficientCoverage": false
+          },
+          "upPct": 93.9,
+          "downPct": 6.1
         }
       ],
-      "latest": 26.83,
-      "avg5": 28.05,
-      "slope5": 7.564000000000004,
+      "latest": 59.76,
+      "avg5": 35.124,
+      "slope5": 14.394000000000005,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -4711,13 +4992,36 @@
           },
           "upPct": 45.45,
           "downPct": 50.0
+        },
+        {
+          "date": "2026-12-08",
+          "n": 44,
+          "up": 44,
+          "down": 0,
+          "flat": 0,
+          "ma20": {
+            "valid": 44,
+            "above": 19,
+            "eligible": 44,
+            "pct": 43.18,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 44,
+            "above": 6,
+            "eligible": 44,
+            "pct": 13.64,
+            "insufficientCoverage": false
+          },
+          "upPct": 100.0,
+          "downPct": 0.0
         }
       ],
-      "latest": 15.91,
-      "avg5": 22.728,
-      "slope5": 16.362000000000002,
+      "latest": 43.18,
+      "avg5": 26.818,
+      "slope5": 16.816000000000003,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -5067,13 +5371,36 @@
           },
           "upPct": 30.77,
           "downPct": 65.38
+        },
+        {
+          "date": "2026-12-08",
+          "n": 26,
+          "up": 25,
+          "down": 1,
+          "flat": 0,
+          "ma20": {
+            "valid": 26,
+            "above": 12,
+            "eligible": 26,
+            "pct": 46.15,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 26,
+            "above": 7,
+            "eligible": 26,
+            "pct": 26.92,
+            "insufficientCoverage": false
+          },
+          "upPct": 96.15,
+          "downPct": 3.85
         }
       ],
-      "latest": 23.08,
-      "avg5": 36.15599999999999,
-      "slope5": 26.92599999999999,
+      "latest": 46.15,
+      "avg5": 38.462,
+      "slope5": 23.078000000000003,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -5423,13 +5750,36 @@
           },
           "upPct": 12.82,
           "downPct": 85.26
+        },
+        {
+          "date": "2026-12-08",
+          "n": 156,
+          "up": 153,
+          "down": 3,
+          "flat": 0,
+          "ma20": {
+            "valid": 156,
+            "above": 52,
+            "eligible": 157,
+            "pct": 33.33,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 156,
+            "above": 14,
+            "eligible": 157,
+            "pct": 8.97,
+            "insufficientCoverage": false
+          },
+          "upPct": 98.08,
+          "downPct": 1.92
         }
       ],
-      "latest": 14.74,
-      "avg5": 35.258,
-      "slope5": 24.102000000000004,
+      "latest": 33.33,
+      "avg5": 36.153999999999996,
+      "slope5": 20.253999999999998,
       "days70": 1,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -5779,13 +6129,36 @@
           },
           "upPct": 39.26,
           "downPct": 60.74
+        },
+        {
+          "date": "2026-12-08",
+          "n": 135,
+          "up": 132,
+          "down": 3,
+          "flat": 0,
+          "ma20": {
+            "valid": 135,
+            "above": 53,
+            "eligible": 136,
+            "pct": 39.26,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 135,
+            "above": 20,
+            "eligible": 136,
+            "pct": 14.81,
+            "insufficientCoverage": false
+          },
+          "upPct": 97.78,
+          "downPct": 2.22
         }
       ],
-      "latest": 11.85,
-      "avg5": 15.703999999999999,
-      "slope5": 7.557999999999998,
+      "latest": 39.26,
+      "avg5": 20.444,
+      "slope5": 9.777999999999999,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -6135,13 +6508,36 @@
           },
           "upPct": 26.32,
           "downPct": 69.74
+        },
+        {
+          "date": "2026-12-08",
+          "n": 76,
+          "up": 74,
+          "down": 2,
+          "flat": 0,
+          "ma20": {
+            "valid": 76,
+            "above": 28,
+            "eligible": 77,
+            "pct": 36.84,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 76,
+            "above": 11,
+            "eligible": 77,
+            "pct": 14.47,
+            "insufficientCoverage": false
+          },
+          "upPct": 97.37,
+          "downPct": 2.63
         }
       ],
-      "latest": 15.79,
-      "avg5": 32.104,
-      "slope5": 14.472000000000001,
+      "latest": 36.84,
+      "avg5": 33.42,
+      "slope5": 12.368000000000002,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -6491,13 +6887,36 @@
           },
           "upPct": 28.57,
           "downPct": 71.43
+        },
+        {
+          "date": "2026-12-08",
+          "n": 28,
+          "up": 28,
+          "down": 0,
+          "flat": 0,
+          "ma20": {
+            "valid": 28,
+            "above": 4,
+            "eligible": 28,
+            "pct": 14.29,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 28,
+            "above": 3,
+            "eligible": 28,
+            "pct": 10.71,
+            "insufficientCoverage": false
+          },
+          "upPct": 100.0,
+          "downPct": 0.0
         }
       ],
-      "latest": 7.14,
-      "avg5": 17.144000000000002,
-      "slope5": 9.288000000000002,
+      "latest": 14.29,
+      "avg5": 17.144,
+      "slope5": 7.143999999999998,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -6847,13 +7266,36 @@
           },
           "upPct": 42.31,
           "downPct": 57.69
+        },
+        {
+          "date": "2026-12-08",
+          "n": 26,
+          "up": 26,
+          "down": 0,
+          "flat": 0,
+          "ma20": {
+            "valid": 26,
+            "above": 13,
+            "eligible": 26,
+            "pct": 50.0,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 26,
+            "above": 3,
+            "eligible": 26,
+            "pct": 11.54,
+            "insufficientCoverage": false
+          },
+          "upPct": 100.0,
+          "downPct": 0.0
         }
       ],
-      "latest": 15.38,
-      "avg5": 30.0,
-      "slope5": 6.154,
+      "latest": 50.0,
+      "avg5": 33.076,
+      "slope5": 4.614000000000001,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -7203,13 +7645,36 @@
           },
           "upPct": 41.53,
           "downPct": 57.63
+        },
+        {
+          "date": "2026-12-08",
+          "n": 118,
+          "up": 110,
+          "down": 7,
+          "flat": 1,
+          "ma20": {
+            "valid": 118,
+            "above": 43,
+            "eligible": 118,
+            "pct": 36.44,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 118,
+            "above": 21,
+            "eligible": 118,
+            "pct": 17.8,
+            "insufficientCoverage": false
+          },
+          "upPct": 93.22,
+          "downPct": 5.93
         }
       ],
-      "latest": 17.8,
-      "avg5": 16.272,
-      "slope5": 9.493999999999998,
+      "latest": 36.44,
+      "avg5": 21.018,
+      "slope5": 12.376000000000001,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -7559,13 +8024,36 @@
           },
           "upPct": 44.19,
           "downPct": 53.49
+        },
+        {
+          "date": "2026-12-08",
+          "n": 43,
+          "up": 40,
+          "down": 3,
+          "flat": 0,
+          "ma20": {
+            "valid": 43,
+            "above": 15,
+            "eligible": 43,
+            "pct": 34.88,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 43,
+            "above": 5,
+            "eligible": 43,
+            "pct": 11.63,
+            "insufficientCoverage": false
+          },
+          "upPct": 93.02,
+          "downPct": 6.98
         }
       ],
-      "latest": 13.95,
-      "avg5": 20.0,
-      "slope5": 10.232,
+      "latest": 34.88,
+      "avg5": 22.324,
+      "slope5": 8.37,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -7915,13 +8403,36 @@
           },
           "upPct": 66.67,
           "downPct": 30.0
+        },
+        {
+          "date": "2026-12-08",
+          "n": 30,
+          "up": 28,
+          "down": 2,
+          "flat": 0,
+          "ma20": {
+            "valid": 30,
+            "above": 10,
+            "eligible": 30,
+            "pct": 33.33,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 30,
+            "above": 8,
+            "eligible": 30,
+            "pct": 26.67,
+            "insufficientCoverage": false
+          },
+          "upPct": 93.33,
+          "downPct": 6.67
         }
       ],
-      "latest": 23.33,
-      "avg5": 19.332,
-      "slope5": 7.998000000000001,
+      "latest": 33.33,
+      "avg5": 21.997999999999998,
+      "slope5": 7.9979999999999976,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -8271,13 +8782,36 @@
           },
           "upPct": 7.45,
           "downPct": 92.55
+        },
+        {
+          "date": "2026-12-08",
+          "n": 161,
+          "up": 154,
+          "down": 7,
+          "flat": 0,
+          "ma20": {
+            "valid": 161,
+            "above": 121,
+            "eligible": 161,
+            "pct": 75.16,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 161,
+            "above": 48,
+            "eligible": 161,
+            "pct": 29.81,
+            "insufficientCoverage": false
+          },
+          "upPct": 95.65,
+          "downPct": 4.35
         }
       ],
-      "latest": 32.3,
-      "avg5": 68.822,
-      "slope5": 35.904,
-      "days70": 4,
-      "daysTotal": 15,
+      "latest": 75.16,
+      "avg5": 68.326,
+      "slope5": 23.605999999999987,
+      "days70": 5,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -8627,13 +9161,36 @@
           },
           "upPct": 74.58,
           "downPct": 18.64
+        },
+        {
+          "date": "2026-12-08",
+          "n": 59,
+          "up": 57,
+          "down": 1,
+          "flat": 1,
+          "ma20": {
+            "valid": 59,
+            "above": 33,
+            "eligible": 59,
+            "pct": 55.93,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 59,
+            "above": 14,
+            "eligible": 59,
+            "pct": 23.73,
+            "insufficientCoverage": false
+          },
+          "upPct": 96.61,
+          "downPct": 1.69
         }
       ],
-      "latest": 23.73,
-      "avg5": 19.660000000000004,
-      "slope5": 7.772000000000004,
+      "latest": 55.93,
+      "avg5": 27.796,
+      "slope5": 13.547999999999998,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -8983,13 +9540,36 @@
           },
           "upPct": 13.75,
           "downPct": 85.0
+        },
+        {
+          "date": "2026-12-08",
+          "n": 80,
+          "up": 80,
+          "down": 0,
+          "flat": 0,
+          "ma20": {
+            "valid": 80,
+            "above": 31,
+            "eligible": 80,
+            "pct": 38.75,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 80,
+            "above": 15,
+            "eligible": 80,
+            "pct": 18.75,
+            "insufficientCoverage": false
+          },
+          "upPct": 100.0,
+          "downPct": 0.0
         }
       ],
-      "latest": 16.25,
-      "avg5": 41.0,
-      "slope5": 19.75,
+      "latest": 38.75,
+      "avg5": 40.5,
+      "slope5": 14.0,
       "days70": 1,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -9339,13 +9919,36 @@
           },
           "upPct": 47.62,
           "downPct": 47.62
+        },
+        {
+          "date": "2026-12-08",
+          "n": 21,
+          "up": 20,
+          "down": 1,
+          "flat": 0,
+          "ma20": {
+            "valid": 21,
+            "above": 9,
+            "eligible": 21,
+            "pct": 42.86,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 21,
+            "above": 6,
+            "eligible": 21,
+            "pct": 28.57,
+            "insufficientCoverage": false
+          },
+          "upPct": 95.24,
+          "downPct": 4.76
         }
       ],
-      "latest": 19.05,
-      "avg5": 21.906,
-      "slope5": 14.288,
+      "latest": 42.86,
+      "avg5": 29.526,
+      "slope5": 21.908,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -9695,13 +10298,36 @@
           },
           "upPct": 43.59,
           "downPct": 53.85
+        },
+        {
+          "date": "2026-12-08",
+          "n": 39,
+          "up": 36,
+          "down": 3,
+          "flat": 0,
+          "ma20": {
+            "valid": 39,
+            "above": 15,
+            "eligible": 39,
+            "pct": 38.46,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 39,
+            "above": 6,
+            "eligible": 39,
+            "pct": 15.38,
+            "insufficientCoverage": false
+          },
+          "upPct": 92.31,
+          "downPct": 7.69
         }
       ],
-      "latest": 15.38,
-      "avg5": 20.512,
-      "slope5": 4.614000000000001,
+      "latest": 38.46,
+      "avg5": 24.101999999999997,
+      "slope5": 6.665999999999997,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -10051,13 +10677,36 @@
           },
           "upPct": 50.6,
           "downPct": 48.19
+        },
+        {
+          "date": "2026-12-08",
+          "n": 83,
+          "up": 75,
+          "down": 8,
+          "flat": 0,
+          "ma20": {
+            "valid": 83,
+            "above": 46,
+            "eligible": 84,
+            "pct": 55.42,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 83,
+            "above": 30,
+            "eligible": 84,
+            "pct": 36.14,
+            "insufficientCoverage": false
+          },
+          "upPct": 90.36,
+          "downPct": 9.64
         }
       ],
-      "latest": 38.55,
-      "avg5": 40.238,
-      "slope5": 10.118000000000002,
+      "latest": 55.42,
+      "avg5": 44.09400000000001,
+      "slope5": 12.288000000000004,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -10407,13 +11056,36 @@
           },
           "upPct": 13.16,
           "downPct": 86.84
+        },
+        {
+          "date": "2026-12-08",
+          "n": 38,
+          "up": 38,
+          "down": 0,
+          "flat": 0,
+          "ma20": {
+            "valid": 38,
+            "above": 23,
+            "eligible": 38,
+            "pct": 60.53,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 38,
+            "above": 4,
+            "eligible": 38,
+            "pct": 10.53,
+            "insufficientCoverage": false
+          },
+          "upPct": 100.0,
+          "downPct": 0.0
         }
       ],
-      "latest": 21.05,
-      "avg5": 49.998000000000005,
-      "slope5": 42.104000000000006,
+      "latest": 60.53,
+      "avg5": 47.894,
+      "slope5": 26.316,
       "days70": 2,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -10763,13 +11435,36 @@
           },
           "upPct": 20.0,
           "downPct": 75.0
+        },
+        {
+          "date": "2026-12-08",
+          "n": 40,
+          "up": 37,
+          "down": 3,
+          "flat": 0,
+          "ma20": {
+            "valid": 40,
+            "above": 10,
+            "eligible": 40,
+            "pct": 25.0,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 40,
+            "above": 4,
+            "eligible": 40,
+            "pct": 10.0,
+            "insufficientCoverage": false
+          },
+          "upPct": 92.5,
+          "downPct": 7.5
         }
       ],
-      "latest": 10.0,
-      "avg5": 25.5,
-      "slope5": 14.5,
+      "latest": 25.0,
+      "avg5": 27.5,
+      "slope5": 16.0,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -11119,13 +11814,36 @@
           },
           "upPct": 45.45,
           "downPct": 48.48
+        },
+        {
+          "date": "2026-12-08",
+          "n": 66,
+          "up": 59,
+          "down": 5,
+          "flat": 2,
+          "ma20": {
+            "valid": 66,
+            "above": 25,
+            "eligible": 66,
+            "pct": 37.88,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 66,
+            "above": 8,
+            "eligible": 66,
+            "pct": 12.12,
+            "insufficientCoverage": false
+          },
+          "upPct": 89.39,
+          "downPct": 7.58
         }
       ],
-      "latest": 9.09,
-      "avg5": 19.394000000000002,
-      "slope5": 10.908000000000001,
+      "latest": 37.88,
+      "avg5": 22.728,
+      "slope5": 11.212000000000002,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -11475,13 +12193,36 @@
           },
           "upPct": 38.46,
           "downPct": 50.0
+        },
+        {
+          "date": "2026-12-08",
+          "n": 26,
+          "up": 24,
+          "down": 1,
+          "flat": 1,
+          "ma20": {
+            "valid": 26,
+            "above": 12,
+            "eligible": 26,
+            "pct": 46.15,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 26,
+            "above": 9,
+            "eligible": 26,
+            "pct": 34.62,
+            "insufficientCoverage": false
+          },
+          "upPct": 92.31,
+          "downPct": 3.85
         }
       ],
-      "latest": 23.08,
-      "avg5": 30.772000000000002,
-      "slope5": 16.156000000000002,
+      "latest": 46.15,
+      "avg5": 31.54,
+      "slope5": 10.769999999999996,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -11831,13 +12572,36 @@
           },
           "upPct": 53.09,
           "downPct": 44.44
+        },
+        {
+          "date": "2026-12-08",
+          "n": 81,
+          "up": 73,
+          "down": 8,
+          "flat": 0,
+          "ma20": {
+            "valid": 81,
+            "above": 35,
+            "eligible": 81,
+            "pct": 43.21,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 81,
+            "above": 8,
+            "eligible": 81,
+            "pct": 9.88,
+            "insufficientCoverage": false
+          },
+          "upPct": 90.12,
+          "downPct": 9.88
         }
       ],
-      "latest": 17.28,
-      "avg5": 19.011999999999997,
-      "slope5": 13.085999999999997,
+      "latest": 43.21,
+      "avg5": 23.456,
+      "slope5": 13.825999999999999,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -12187,13 +12951,36 @@
           },
           "upPct": 38.89,
           "downPct": 55.56
+        },
+        {
+          "date": "2026-12-08",
+          "n": 18,
+          "up": 18,
+          "down": 0,
+          "flat": 0,
+          "ma20": {
+            "valid": 18,
+            "above": 13,
+            "eligible": 18,
+            "pct": 72.22,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 18,
+            "above": 1,
+            "eligible": 18,
+            "pct": 5.56,
+            "insufficientCoverage": false
+          },
+          "upPct": 100.0,
+          "downPct": 0.0
         }
       ],
-      "latest": 22.22,
-      "avg5": 25.554,
-      "slope5": 22.218,
-      "days70": 0,
-      "daysTotal": 15,
+      "latest": 72.22,
+      "avg5": 35.553999999999995,
+      "slope5": 27.773999999999994,
+      "days70": 1,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -12543,6 +13330,29 @@
           },
           "upPct": 35.71,
           "downPct": 64.29
+        },
+        {
+          "date": "2026-12-08",
+          "n": 14,
+          "up": 13,
+          "down": 1,
+          "flat": 0,
+          "ma20": {
+            "valid": 14,
+            "above": 6,
+            "eligible": 15,
+            "pct": null,
+            "insufficientCoverage": true
+          },
+          "ma50": {
+            "valid": 14,
+            "above": 4,
+            "eligible": 15,
+            "pct": null,
+            "insufficientCoverage": true
+          },
+          "upPct": 92.86,
+          "downPct": 7.14
         }
       ],
       "latest": null,
@@ -12899,13 +13709,36 @@
           },
           "upPct": 20.41,
           "downPct": 79.59
+        },
+        {
+          "date": "2026-12-08",
+          "n": 98,
+          "up": 89,
+          "down": 7,
+          "flat": 2,
+          "ma20": {
+            "valid": 98,
+            "above": 15,
+            "eligible": 98,
+            "pct": 15.31,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 98,
+            "above": 13,
+            "eligible": 98,
+            "pct": 13.27,
+            "insufficientCoverage": false
+          },
+          "upPct": 90.82,
+          "downPct": 7.14
         }
       ],
-      "latest": 7.14,
-      "avg5": 10.406,
-      "slope5": -2.2439999999999998,
+      "latest": 15.31,
+      "avg5": 11.02,
+      "slope5": -2.2419999999999973,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -13255,13 +14088,36 @@
           },
           "upPct": 91.18,
           "downPct": 2.94
+        },
+        {
+          "date": "2026-12-08",
+          "n": 34,
+          "up": 34,
+          "down": 0,
+          "flat": 0,
+          "ma20": {
+            "valid": 34,
+            "above": 24,
+            "eligible": 34,
+            "pct": 70.59,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 34,
+            "above": 10,
+            "eligible": 34,
+            "pct": 29.41,
+            "insufficientCoverage": false
+          },
+          "upPct": 100.0,
+          "downPct": 0.0
         }
       ],
-      "latest": 32.35,
-      "avg5": 20.0,
-      "slope5": 11.18,
-      "days70": 0,
-      "daysTotal": 15,
+      "latest": 70.59,
+      "avg5": 31.176,
+      "slope5": 21.766,
+      "days70": 1,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -13611,13 +14467,36 @@
           },
           "upPct": 37.33,
           "downPct": 57.33
+        },
+        {
+          "date": "2026-12-08",
+          "n": 75,
+          "up": 74,
+          "down": 1,
+          "flat": 0,
+          "ma20": {
+            "valid": 75,
+            "above": 47,
+            "eligible": 75,
+            "pct": 62.67,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 75,
+            "above": 6,
+            "eligible": 75,
+            "pct": 8.0,
+            "insufficientCoverage": false
+          },
+          "upPct": 98.67,
+          "downPct": 1.33
         }
       ],
-      "latest": 12.0,
-      "avg5": 22.134,
-      "slope5": 17.868000000000002,
+      "latest": 62.67,
+      "avg5": 31.734,
+      "slope5": 24.534000000000002,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -13967,13 +14846,36 @@
           },
           "upPct": 50.0,
           "downPct": 50.0
+        },
+        {
+          "date": "2026-12-08",
+          "n": 28,
+          "up": 27,
+          "down": 1,
+          "flat": 0,
+          "ma20": {
+            "valid": 28,
+            "above": 12,
+            "eligible": 28,
+            "pct": 42.86,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 28,
+            "above": 3,
+            "eligible": 28,
+            "pct": 10.71,
+            "insufficientCoverage": false
+          },
+          "upPct": 96.43,
+          "downPct": 3.57
         }
       ],
-      "latest": 14.29,
-      "avg5": 28.571999999999996,
-      "slope5": 12.857999999999997,
+      "latest": 42.86,
+      "avg5": 31.429999999999996,
+      "slope5": 14.287999999999993,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -14323,13 +15225,36 @@
           },
           "upPct": 57.14,
           "downPct": 39.29
+        },
+        {
+          "date": "2026-12-08",
+          "n": 28,
+          "up": 27,
+          "down": 0,
+          "flat": 1,
+          "ma20": {
+            "valid": 28,
+            "above": 7,
+            "eligible": 28,
+            "pct": 25.0,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 28,
+            "above": 4,
+            "eligible": 28,
+            "pct": 14.29,
+            "insufficientCoverage": false
+          },
+          "upPct": 96.43,
+          "downPct": 0.0
         }
       ],
-      "latest": 17.86,
-      "avg5": 12.989999999999998,
-      "slope5": 3.7079999999999984,
+      "latest": 25.0,
+      "avg5": 15.132,
+      "slope5": 5.133999999999999,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -14679,13 +15604,36 @@
           },
           "upPct": 62.5,
           "downPct": 33.33
+        },
+        {
+          "date": "2026-12-08",
+          "n": 24,
+          "up": 19,
+          "down": 5,
+          "flat": 0,
+          "ma20": {
+            "valid": 24,
+            "above": 5,
+            "eligible": 24,
+            "pct": 20.83,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 24,
+            "above": 2,
+            "eligible": 24,
+            "pct": 8.33,
+            "insufficientCoverage": false
+          },
+          "upPct": 79.17,
+          "downPct": 20.83
         }
       ],
-      "latest": 8.33,
-      "avg5": 4.1659999999999995,
-      "slope5": -5.000000000000001,
+      "latest": 20.83,
+      "avg5": 6.6659999999999995,
+      "slope5": -1.6659999999999995,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -15035,13 +15983,36 @@
           },
           "upPct": 27.27,
           "downPct": 72.73
+        },
+        {
+          "date": "2026-12-08",
+          "n": 11,
+          "up": 9,
+          "down": 2,
+          "flat": 0,
+          "ma20": {
+            "valid": 11,
+            "above": 4,
+            "eligible": 11,
+            "pct": 36.36,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 11,
+            "above": 2,
+            "eligible": 11,
+            "pct": 18.18,
+            "insufficientCoverage": false
+          },
+          "upPct": 81.82,
+          "downPct": 18.18
         }
       ],
-      "latest": 27.27,
-      "avg5": 23.633999999999997,
-      "slope5": 14.543999999999997,
+      "latest": 36.36,
+      "avg5": 27.27,
+      "slope5": 18.18,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -15391,13 +16362,36 @@
           },
           "upPct": 13.33,
           "downPct": 85.24
+        },
+        {
+          "date": "2026-12-08",
+          "n": 210,
+          "up": 201,
+          "down": 9,
+          "flat": 0,
+          "ma20": {
+            "valid": 210,
+            "above": 63,
+            "eligible": 210,
+            "pct": 30.0,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 210,
+            "above": 32,
+            "eligible": 210,
+            "pct": 15.24,
+            "insufficientCoverage": false
+          },
+          "upPct": 95.71,
+          "downPct": 4.29
         }
       ],
-      "latest": 11.43,
-      "avg5": 25.810000000000002,
-      "slope5": 12.664000000000001,
+      "latest": 30.0,
+      "avg5": 26.857999999999997,
+      "slope5": 10.379999999999995,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -15747,13 +16741,36 @@
           },
           "upPct": 14.43,
           "downPct": 84.54
+        },
+        {
+          "date": "2026-12-08",
+          "n": 97,
+          "up": 93,
+          "down": 4,
+          "flat": 0,
+          "ma20": {
+            "valid": 97,
+            "above": 48,
+            "eligible": 97,
+            "pct": 49.48,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 97,
+            "above": 24,
+            "eligible": 97,
+            "pct": 24.74,
+            "insufficientCoverage": false
+          },
+          "upPct": 95.88,
+          "downPct": 4.12
         }
       ],
-      "latest": 17.53,
-      "avg5": 49.486000000000004,
-      "slope5": 25.144000000000005,
+      "latest": 49.48,
+      "avg5": 48.866,
+      "slope5": 16.276000000000003,
       "days70": 2,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -16103,13 +17120,36 @@
           },
           "upPct": 24.0,
           "downPct": 76.0
+        },
+        {
+          "date": "2026-12-08",
+          "n": 25,
+          "up": 25,
+          "down": 0,
+          "flat": 0,
+          "ma20": {
+            "valid": 25,
+            "above": 3,
+            "eligible": 25,
+            "pct": 12.0,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 25,
+            "above": 0,
+            "eligible": 25,
+            "pct": 0.0,
+            "insufficientCoverage": false
+          },
+          "upPct": 100.0,
+          "downPct": 0.0
         }
       ],
-      "latest": 0.0,
-      "avg5": 0.8,
-      "slope5": -4.0,
+      "latest": 12.0,
+      "avg5": 3.2,
+      "slope5": -0.7999999999999998,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -16459,13 +17499,36 @@
           },
           "upPct": 64.71,
           "downPct": 26.47
+        },
+        {
+          "date": "2026-12-08",
+          "n": 34,
+          "up": 33,
+          "down": 1,
+          "flat": 0,
+          "ma20": {
+            "valid": 34,
+            "above": 10,
+            "eligible": 34,
+            "pct": 29.41,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 34,
+            "above": 3,
+            "eligible": 34,
+            "pct": 8.82,
+            "insufficientCoverage": false
+          },
+          "upPct": 97.06,
+          "downPct": 2.94
         }
       ],
-      "latest": 8.82,
-      "avg5": 11.766,
-      "slope5": 2.3580000000000005,
+      "latest": 29.41,
+      "avg5": 14.118,
+      "slope5": 2.944000000000001,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -16815,13 +17878,36 @@
           },
           "upPct": 48.39,
           "downPct": 35.48
+        },
+        {
+          "date": "2026-12-08",
+          "n": 31,
+          "up": 28,
+          "down": 3,
+          "flat": 0,
+          "ma20": {
+            "valid": 31,
+            "above": 9,
+            "eligible": 31,
+            "pct": 29.03,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 31,
+            "above": 8,
+            "eligible": 31,
+            "pct": 25.81,
+            "insufficientCoverage": false
+          },
+          "upPct": 90.32,
+          "downPct": 9.68
         }
       ],
-      "latest": 16.13,
-      "avg5": 14.838,
-      "slope5": 6.449999999999999,
+      "latest": 29.03,
+      "avg5": 18.064,
+      "slope5": 9.032,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -17171,13 +18257,36 @@
           },
           "upPct": 51.92,
           "downPct": 48.08
+        },
+        {
+          "date": "2026-12-08",
+          "n": 52,
+          "up": 45,
+          "down": 6,
+          "flat": 1,
+          "ma20": {
+            "valid": 52,
+            "above": 20,
+            "eligible": 52,
+            "pct": 38.46,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 52,
+            "above": 15,
+            "eligible": 52,
+            "pct": 28.85,
+            "insufficientCoverage": false
+          },
+          "upPct": 86.54,
+          "downPct": 11.54
         }
       ],
-      "latest": 30.77,
-      "avg5": 28.792,
-      "slope5": 15.714000000000004,
+      "latest": 38.46,
+      "avg5": 31.386000000000003,
+      "slope5": 15.134000000000004,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -17527,13 +18636,36 @@
           },
           "upPct": 34.21,
           "downPct": 60.53
+        },
+        {
+          "date": "2026-12-08",
+          "n": 114,
+          "up": 108,
+          "down": 5,
+          "flat": 1,
+          "ma20": {
+            "valid": 114,
+            "above": 39,
+            "eligible": 116,
+            "pct": 34.21,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 114,
+            "above": 16,
+            "eligible": 116,
+            "pct": 14.04,
+            "insufficientCoverage": false
+          },
+          "upPct": 94.74,
+          "downPct": 4.39
         }
       ],
-      "latest": 11.4,
-      "avg5": 25.44,
-      "slope5": 12.624000000000002,
+      "latest": 34.21,
+      "avg5": 27.018,
+      "slope5": 10.692,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -17883,13 +19015,36 @@
           },
           "upPct": 16.67,
           "downPct": 83.33
+        },
+        {
+          "date": "2026-12-08",
+          "n": 18,
+          "up": 17,
+          "down": 1,
+          "flat": 0,
+          "ma20": {
+            "valid": 18,
+            "above": 7,
+            "eligible": 18,
+            "pct": 38.89,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 18,
+            "above": 1,
+            "eligible": 18,
+            "pct": 5.56,
+            "insufficientCoverage": false
+          },
+          "upPct": 94.44,
+          "downPct": 5.56
         }
       ],
-      "latest": 22.22,
+      "latest": 38.89,
       "avg5": 38.89,
-      "slope5": 23.332,
+      "slope5": 16.666000000000004,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -18239,6 +19394,29 @@
           },
           "upPct": 64.29,
           "downPct": 28.57
+        },
+        {
+          "date": "2026-12-08",
+          "n": 14,
+          "up": 14,
+          "down": 0,
+          "flat": 0,
+          "ma20": {
+            "valid": 14,
+            "above": 14,
+            "eligible": 15,
+            "pct": null,
+            "insufficientCoverage": true
+          },
+          "ma50": {
+            "valid": 14,
+            "above": 5,
+            "eligible": 15,
+            "pct": null,
+            "insufficientCoverage": true
+          },
+          "upPct": 100.0,
+          "downPct": 0.0
         }
       ],
       "latest": null,
@@ -18595,13 +19773,36 @@
           },
           "upPct": 36.76,
           "downPct": 60.29
+        },
+        {
+          "date": "2026-12-08",
+          "n": 68,
+          "up": 64,
+          "down": 3,
+          "flat": 1,
+          "ma20": {
+            "valid": 68,
+            "above": 22,
+            "eligible": 68,
+            "pct": 32.35,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 68,
+            "above": 11,
+            "eligible": 68,
+            "pct": 16.18,
+            "insufficientCoverage": false
+          },
+          "upPct": 94.12,
+          "downPct": 4.41
         }
       ],
-      "latest": 17.65,
-      "avg5": 24.118000000000002,
-      "slope5": 11.178,
+      "latest": 32.35,
+      "avg5": 24.706,
+      "slope5": 7.059999999999999,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -18951,13 +20152,36 @@
           },
           "upPct": 49.37,
           "downPct": 44.3
+        },
+        {
+          "date": "2026-12-08",
+          "n": 79,
+          "up": 63,
+          "down": 13,
+          "flat": 3,
+          "ma20": {
+            "valid": 79,
+            "above": 26,
+            "eligible": 79,
+            "pct": 32.91,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 79,
+            "above": 21,
+            "eligible": 79,
+            "pct": 26.58,
+            "insufficientCoverage": false
+          },
+          "upPct": 79.75,
+          "downPct": 16.46
         }
       ],
-      "latest": 24.05,
-      "avg5": 28.860000000000003,
-      "slope5": 8.610000000000003,
+      "latest": 32.91,
+      "avg5": 28.353999999999996,
+      "slope5": 5.571999999999996,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -19307,13 +20531,36 @@
           },
           "upPct": 5.47,
           "downPct": 93.75
+        },
+        {
+          "date": "2026-12-08",
+          "n": 128,
+          "up": 122,
+          "down": 6,
+          "flat": 0,
+          "ma20": {
+            "valid": 128,
+            "above": 75,
+            "eligible": 129,
+            "pct": 58.59,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 128,
+            "above": 19,
+            "eligible": 129,
+            "pct": 14.84,
+            "insufficientCoverage": false
+          },
+          "upPct": 95.31,
+          "downPct": 4.69
         }
       ],
-      "latest": 27.34,
-      "avg5": 68.90599999999999,
-      "slope5": 37.65599999999999,
+      "latest": 58.59,
+      "avg5": 65.0,
+      "slope5": 20.938000000000002,
       "days70": 4,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -19663,13 +20910,36 @@
           },
           "upPct": 0.0,
           "downPct": 100.0
+        },
+        {
+          "date": "2026-12-08",
+          "n": 26,
+          "up": 26,
+          "down": 0,
+          "flat": 0,
+          "ma20": {
+            "valid": 26,
+            "above": 15,
+            "eligible": 26,
+            "pct": 57.69,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 26,
+            "above": 8,
+            "eligible": 26,
+            "pct": 30.77,
+            "insufficientCoverage": false
+          },
+          "upPct": 100.0,
+          "downPct": 0.0
         }
       ],
-      "latest": 23.08,
-      "avg5": 71.53999999999999,
-      "slope5": 29.231999999999992,
+      "latest": 57.69,
+      "avg5": 66.154,
+      "slope5": 13.84599999999999,
       "days70": 4,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -20019,13 +21289,36 @@
           },
           "upPct": 0.0,
           "downPct": 100.0
+        },
+        {
+          "date": "2026-12-08",
+          "n": 25,
+          "up": 25,
+          "down": 0,
+          "flat": 0,
+          "ma20": {
+            "valid": 25,
+            "above": 8,
+            "eligible": 25,
+            "pct": 32.0,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 25,
+            "above": 3,
+            "eligible": 25,
+            "pct": 12.0,
+            "insufficientCoverage": false
+          },
+          "upPct": 100.0,
+          "downPct": 0.0
         }
       ],
-      "latest": 4.0,
-      "avg5": 27.2,
-      "slope5": 17.6,
+      "latest": 32.0,
+      "avg5": 28.0,
+      "slope5": 12.8,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -20375,13 +21668,36 @@
           },
           "upPct": 17.65,
           "downPct": 80.88
+        },
+        {
+          "date": "2026-12-08",
+          "n": 68,
+          "up": 66,
+          "down": 2,
+          "flat": 0,
+          "ma20": {
+            "valid": 68,
+            "above": 9,
+            "eligible": 68,
+            "pct": 13.24,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 68,
+            "above": 2,
+            "eligible": 68,
+            "pct": 2.94,
+            "insufficientCoverage": false
+          },
+          "upPct": 97.06,
+          "downPct": 2.94
         }
       ],
-      "latest": 2.94,
+      "latest": 13.24,
       "avg5": 16.471999999999998,
-      "slope5": 11.765999999999998,
+      "slope5": 9.705999999999998,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -20731,13 +22047,36 @@
           },
           "upPct": 15.62,
           "downPct": 84.38
+        },
+        {
+          "date": "2026-12-08",
+          "n": 32,
+          "up": 29,
+          "down": 2,
+          "flat": 1,
+          "ma20": {
+            "valid": 32,
+            "above": 15,
+            "eligible": 32,
+            "pct": 46.88,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 32,
+            "above": 4,
+            "eligible": 32,
+            "pct": 12.5,
+            "insufficientCoverage": false
+          },
+          "upPct": 90.62,
+          "downPct": 6.25
         }
       ],
-      "latest": 15.62,
-      "avg5": 41.25,
-      "slope5": 26.252000000000002,
+      "latest": 46.88,
+      "avg5": 43.75,
+      "slope5": 22.5,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -21087,13 +22426,36 @@
           },
           "upPct": 16.41,
           "downPct": 81.25
+        },
+        {
+          "date": "2026-12-08",
+          "n": 128,
+          "up": 118,
+          "down": 9,
+          "flat": 1,
+          "ma20": {
+            "valid": 128,
+            "above": 54,
+            "eligible": 128,
+            "pct": 42.19,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 128,
+            "above": 19,
+            "eligible": 128,
+            "pct": 14.84,
+            "insufficientCoverage": false
+          },
+          "upPct": 92.19,
+          "downPct": 7.03
         }
       ],
-      "latest": 16.41,
-      "avg5": 31.722,
-      "slope5": 19.684,
+      "latest": 42.19,
+      "avg5": 35.471999999999994,
+      "slope5": 20.307999999999993,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -21443,13 +22805,36 @@
           },
           "upPct": 40.0,
           "downPct": 60.0
+        },
+        {
+          "date": "2026-12-08",
+          "n": 20,
+          "up": 16,
+          "down": 3,
+          "flat": 1,
+          "ma20": {
+            "valid": 20,
+            "above": 4,
+            "eligible": 20,
+            "pct": 20.0,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 20,
+            "above": 3,
+            "eligible": 20,
+            "pct": 15.0,
+            "insufficientCoverage": false
+          },
+          "upPct": 80.0,
+          "downPct": 15.0
         }
       ],
       "latest": 20.0,
-      "avg5": 27.368000000000002,
-      "slope5": 10.368000000000002,
+      "avg5": 25.368000000000002,
+      "slope5": 5.368000000000002,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -21799,13 +23184,36 @@
           },
           "upPct": 45.26,
           "downPct": 50.53
+        },
+        {
+          "date": "2026-12-08",
+          "n": 95,
+          "up": 85,
+          "down": 8,
+          "flat": 2,
+          "ma20": {
+            "valid": 95,
+            "above": 48,
+            "eligible": 95,
+            "pct": 50.53,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 95,
+            "above": 24,
+            "eligible": 95,
+            "pct": 25.26,
+            "insufficientCoverage": false
+          },
+          "upPct": 89.47,
+          "downPct": 8.42
         }
       ],
-      "latest": 26.32,
-      "avg5": 32.212,
-      "slope5": 14.106000000000002,
+      "latest": 50.53,
+      "avg5": 36.424,
+      "slope5": 15.581999999999997,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -22155,13 +23563,36 @@
           },
           "upPct": 35.0,
           "downPct": 65.0
+        },
+        {
+          "date": "2026-12-08",
+          "n": 20,
+          "up": 19,
+          "down": 0,
+          "flat": 1,
+          "ma20": {
+            "valid": 20,
+            "above": 11,
+            "eligible": 20,
+            "pct": 55.0,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 20,
+            "above": 3,
+            "eligible": 20,
+            "pct": 15.0,
+            "insufficientCoverage": false
+          },
+          "upPct": 95.0,
+          "downPct": 0.0
         }
       ],
-      "latest": 25.0,
-      "avg5": 35.0,
-      "slope5": 18.0,
+      "latest": 55.0,
+      "avg5": 40.0,
+      "slope5": 20.0,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -22511,13 +23942,36 @@
           },
           "upPct": 57.14,
           "downPct": 39.29
+        },
+        {
+          "date": "2026-12-08",
+          "n": 28,
+          "up": 27,
+          "down": 1,
+          "flat": 0,
+          "ma20": {
+            "valid": 28,
+            "above": 22,
+            "eligible": 28,
+            "pct": 78.57,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 28,
+            "above": 7,
+            "eligible": 28,
+            "pct": 25.0,
+            "insufficientCoverage": false
+          },
+          "upPct": 96.43,
+          "downPct": 3.57
         }
       ],
-      "latest": 32.14,
-      "avg5": 27.144,
-      "slope5": 16.432,
-      "days70": 0,
-      "daysTotal": 15,
+      "latest": 78.57,
+      "avg5": 40.0,
+      "slope5": 27.858,
+      "days70": 1,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -22867,13 +24321,36 @@
           },
           "upPct": 7.69,
           "downPct": 92.31
+        },
+        {
+          "date": "2026-12-08",
+          "n": 13,
+          "up": 13,
+          "down": 0,
+          "flat": 0,
+          "ma20": {
+            "valid": 13,
+            "above": 4,
+            "eligible": 13,
+            "pct": 30.77,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 13,
+            "above": 1,
+            "eligible": 13,
+            "pct": 7.69,
+            "insufficientCoverage": false
+          },
+          "upPct": 100.0,
+          "downPct": 0.0
         }
       ],
-      "latest": 7.69,
-      "avg5": 33.846000000000004,
-      "slope5": 20.000000000000007,
+      "latest": 30.77,
+      "avg5": 33.846,
+      "slope5": 16.921999999999997,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -23223,13 +24700,36 @@
           },
           "upPct": 2.33,
           "downPct": 97.67
+        },
+        {
+          "date": "2026-12-08",
+          "n": 43,
+          "up": 42,
+          "down": 1,
+          "flat": 0,
+          "ma20": {
+            "valid": 43,
+            "above": 19,
+            "eligible": 43,
+            "pct": 44.19,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 43,
+            "above": 3,
+            "eligible": 43,
+            "pct": 6.98,
+            "insufficientCoverage": false
+          },
+          "upPct": 97.67,
+          "downPct": 2.33
         }
       ],
-      "latest": 6.98,
-      "avg5": 22.79,
-      "slope5": 15.346,
+      "latest": 44.19,
+      "avg5": 28.838,
+      "slope5": 19.07,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -23579,13 +25079,36 @@
           },
           "upPct": 76.92,
           "downPct": 15.38
+        },
+        {
+          "date": "2026-12-08",
+          "n": 13,
+          "up": 9,
+          "down": 3,
+          "flat": 1,
+          "ma20": {
+            "valid": 13,
+            "above": 6,
+            "eligible": 13,
+            "pct": 46.15,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 13,
+            "above": 8,
+            "eligible": 13,
+            "pct": 61.54,
+            "insufficientCoverage": false
+          },
+          "upPct": 69.23,
+          "downPct": 23.08
         }
       ],
-      "latest": 30.77,
-      "avg5": 6.154,
-      "slope5": -7.692,
+      "latest": 46.15,
+      "avg5": 15.384,
+      "slope5": 12.308,
       "days70": 1,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -23935,13 +25458,36 @@
           },
           "upPct": 90.91,
           "downPct": 6.06
+        },
+        {
+          "date": "2026-12-08",
+          "n": 33,
+          "up": 30,
+          "down": 1,
+          "flat": 2,
+          "ma20": {
+            "valid": 33,
+            "above": 20,
+            "eligible": 33,
+            "pct": 60.61,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 33,
+            "above": 14,
+            "eligible": 33,
+            "pct": 42.42,
+            "insufficientCoverage": false
+          },
+          "upPct": 90.91,
+          "downPct": 3.03
         }
       ],
-      "latest": 45.45,
-      "avg5": 41.208000000000006,
-      "slope5": 11.514000000000006,
+      "latest": 60.61,
+      "avg5": 43.634,
+      "slope5": 9.698,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -24291,13 +25837,36 @@
           },
           "upPct": 33.33,
           "downPct": 66.67
+        },
+        {
+          "date": "2026-12-08",
+          "n": 9,
+          "up": 9,
+          "down": 0,
+          "flat": 0,
+          "ma20": {
+            "valid": 9,
+            "above": 5,
+            "eligible": 9,
+            "pct": 55.56,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 9,
+            "above": 1,
+            "eligible": 9,
+            "pct": 11.11,
+            "insufficientCoverage": false
+          },
+          "upPct": 100.0,
+          "downPct": 0.0
         }
       ],
-      "latest": 11.11,
-      "avg5": 24.442,
-      "slope5": 2.219999999999999,
+      "latest": 55.56,
+      "avg5": 31.110000000000003,
+      "slope5": 6.666000000000004,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -24647,13 +26216,36 @@
           },
           "upPct": 42.65,
           "downPct": 54.41
+        },
+        {
+          "date": "2026-12-08",
+          "n": 68,
+          "up": 62,
+          "down": 5,
+          "flat": 1,
+          "ma20": {
+            "valid": 68,
+            "above": 34,
+            "eligible": 68,
+            "pct": 50.0,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 68,
+            "above": 18,
+            "eligible": 68,
+            "pct": 26.47,
+            "insufficientCoverage": false
+          },
+          "upPct": 91.18,
+          "downPct": 7.35
         }
       ],
-      "latest": 35.29,
-      "avg5": 30.881999999999998,
-      "slope5": 17.941999999999997,
+      "latest": 50.0,
+      "avg5": 35.882,
+      "slope5": 19.706,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -25003,13 +26595,36 @@
           },
           "upPct": 37.14,
           "downPct": 62.86
+        },
+        {
+          "date": "2026-12-08",
+          "n": 35,
+          "up": 29,
+          "down": 5,
+          "flat": 1,
+          "ma20": {
+            "valid": 35,
+            "above": 17,
+            "eligible": 36,
+            "pct": 48.57,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 35,
+            "above": 7,
+            "eligible": 36,
+            "pct": 20.0,
+            "insufficientCoverage": false
+          },
+          "upPct": 82.86,
+          "downPct": 14.29
         }
       ],
-      "latest": 31.43,
+      "latest": 48.57,
       "avg5": null,
       "slope5": null,
       "days70": 0,
-      "daysTotal": 12,
+      "daysTotal": 13,
       "isCurrentR02": false
     },
     {
@@ -25359,13 +26974,36 @@
           },
           "upPct": 22.92,
           "downPct": 77.08
+        },
+        {
+          "date": "2026-12-08",
+          "n": 48,
+          "up": 43,
+          "down": 5,
+          "flat": 0,
+          "ma20": {
+            "valid": 48,
+            "above": 31,
+            "eligible": 48,
+            "pct": 64.58,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 48,
+            "above": 13,
+            "eligible": 48,
+            "pct": 27.08,
+            "insufficientCoverage": false
+          },
+          "upPct": 89.58,
+          "downPct": 10.42
         }
       ],
-      "latest": 39.58,
-      "avg5": 52.081999999999994,
-      "slope5": 37.07999999999999,
+      "latest": 64.58,
+      "avg5": 58.74799999999999,
+      "slope5": 38.74599999999999,
       "days70": 1,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -25715,13 +27353,36 @@
           },
           "upPct": 19.15,
           "downPct": 70.21
+        },
+        {
+          "date": "2026-12-08",
+          "n": 47,
+          "up": 45,
+          "down": 2,
+          "flat": 0,
+          "ma20": {
+            "valid": 47,
+            "above": 6,
+            "eligible": 49,
+            "pct": 12.77,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 47,
+            "above": 3,
+            "eligible": 49,
+            "pct": 6.38,
+            "insufficientCoverage": false
+          },
+          "upPct": 95.74,
+          "downPct": 4.26
         }
       ],
-      "latest": 6.38,
-      "avg5": 14.894,
-      "slope5": -2.5540000000000003,
+      "latest": 12.77,
+      "avg5": 14.044,
+      "slope5": -5.955999999999996,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -26071,13 +27732,36 @@
           },
           "upPct": 90.91,
           "downPct": 9.09
+        },
+        {
+          "date": "2026-12-08",
+          "n": 11,
+          "up": 11,
+          "down": 0,
+          "flat": 0,
+          "ma20": {
+            "valid": 11,
+            "above": 11,
+            "eligible": 11,
+            "pct": 100.0,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 11,
+            "above": 5,
+            "eligible": 11,
+            "pct": 45.45,
+            "insufficientCoverage": false
+          },
+          "upPct": 100.0,
+          "downPct": 0.0
         }
       ],
-      "latest": 45.45,
-      "avg5": 41.815999999999995,
-      "slope5": 19.997999999999994,
-      "days70": 0,
-      "daysTotal": 15,
+      "latest": 100.0,
+      "avg5": 54.544000000000004,
+      "slope5": 25.454000000000008,
+      "days70": 1,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -26427,13 +28111,36 @@
           },
           "upPct": 42.42,
           "downPct": 51.52
+        },
+        {
+          "date": "2026-12-08",
+          "n": 33,
+          "up": 33,
+          "down": 0,
+          "flat": 0,
+          "ma20": {
+            "valid": 33,
+            "above": 19,
+            "eligible": 34,
+            "pct": 57.58,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 33,
+            "above": 7,
+            "eligible": 34,
+            "pct": 21.21,
+            "insufficientCoverage": false
+          },
+          "upPct": 100.0,
+          "downPct": 0.0
         }
       ],
-      "latest": 27.27,
-      "avg5": 29.694,
-      "slope5": 17.573999999999998,
+      "latest": 57.58,
+      "avg5": 35.15,
+      "slope5": 18.182,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -26783,13 +28490,36 @@
           },
           "upPct": 15.79,
           "downPct": 84.21
+        },
+        {
+          "date": "2026-12-08",
+          "n": 171,
+          "up": 148,
+          "down": 23,
+          "flat": 0,
+          "ma20": {
+            "valid": 171,
+            "above": 120,
+            "eligible": 172,
+            "pct": 70.18,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 171,
+            "above": 56,
+            "eligible": 172,
+            "pct": 32.75,
+            "insufficientCoverage": false
+          },
+          "upPct": 86.55,
+          "downPct": 13.45
         }
       ],
-      "latest": 43.27,
-      "avg5": 60.205999999999996,
-      "slope5": 43.36399999999999,
-      "days70": 1,
-      "daysTotal": 15,
+      "latest": 70.18,
+      "avg5": 66.432,
+      "slope5": 43.184000000000005,
+      "days70": 2,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -27139,13 +28869,36 @@
           },
           "upPct": 13.89,
           "downPct": 86.11
+        },
+        {
+          "date": "2026-12-08",
+          "n": 36,
+          "up": 30,
+          "down": 6,
+          "flat": 0,
+          "ma20": {
+            "valid": 36,
+            "above": 23,
+            "eligible": 37,
+            "pct": 63.89,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 36,
+            "above": 12,
+            "eligible": 37,
+            "pct": 33.33,
+            "insufficientCoverage": false
+          },
+          "upPct": 83.33,
+          "downPct": 16.67
         }
       ],
-      "latest": 25.0,
-      "avg5": 46.664,
-      "slope5": 22.218,
+      "latest": 63.89,
+      "avg5": 54.998000000000005,
+      "slope5": 29.442000000000004,
       "days70": 1,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -27495,13 +29248,36 @@
           },
           "upPct": 14.85,
           "downPct": 84.16
+        },
+        {
+          "date": "2026-12-08",
+          "n": 101,
+          "up": 92,
+          "down": 9,
+          "flat": 0,
+          "ma20": {
+            "valid": 101,
+            "above": 72,
+            "eligible": 102,
+            "pct": 71.29,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 101,
+            "above": 21,
+            "eligible": 102,
+            "pct": 20.79,
+            "insufficientCoverage": false
+          },
+          "upPct": 91.09,
+          "downPct": 8.91
         }
       ],
-      "latest": 30.69,
-      "avg5": 57.03000000000001,
-      "slope5": 35.05000000000001,
-      "days70": 2,
-      "daysTotal": 15,
+      "latest": 71.29,
+      "avg5": 61.388,
+      "slope5": 30.695999999999998,
+      "days70": 3,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -27851,13 +29627,36 @@
           },
           "upPct": 13.3,
           "downPct": 86.7
+        },
+        {
+          "date": "2026-12-08",
+          "n": 188,
+          "up": 184,
+          "down": 3,
+          "flat": 1,
+          "ma20": {
+            "valid": 188,
+            "above": 94,
+            "eligible": 189,
+            "pct": 50.0,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 188,
+            "above": 49,
+            "eligible": 189,
+            "pct": 26.06,
+            "insufficientCoverage": false
+          },
+          "upPct": 97.87,
+          "downPct": 1.6
         }
       ],
-      "latest": 18.09,
-      "avg5": 42.228,
-      "slope5": 20.952,
+      "latest": 50.0,
+      "avg5": 43.138,
+      "slope5": 14.899999999999999,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -28207,13 +30006,36 @@
           },
           "upPct": 52.78,
           "downPct": 44.44
+        },
+        {
+          "date": "2026-12-08",
+          "n": 36,
+          "up": 34,
+          "down": 2,
+          "flat": 0,
+          "ma20": {
+            "valid": 36,
+            "above": 12,
+            "eligible": 36,
+            "pct": 33.33,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 36,
+            "above": 8,
+            "eligible": 36,
+            "pct": 22.22,
+            "insufficientCoverage": false
+          },
+          "upPct": 94.44,
+          "downPct": 5.56
         }
       ],
-      "latest": 19.44,
-      "avg5": 18.332,
-      "slope5": 9.366000000000001,
+      "latest": 33.33,
+      "avg5": 22.22,
+      "slope5": 12.19,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -28563,13 +30385,36 @@
           },
           "upPct": 83.33,
           "downPct": 16.67
+        },
+        {
+          "date": "2026-12-08",
+          "n": 36,
+          "up": 23,
+          "down": 13,
+          "flat": 0,
+          "ma20": {
+            "valid": 36,
+            "above": 33,
+            "eligible": 37,
+            "pct": 91.67,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 36,
+            "above": 26,
+            "eligible": 37,
+            "pct": 72.22,
+            "insufficientCoverage": false
+          },
+          "upPct": 63.89,
+          "downPct": 36.11
         }
       ],
-      "latest": 83.33,
-      "avg5": 50.552,
-      "slope5": 29.998,
-      "days70": 1,
-      "daysTotal": 15,
+      "latest": 91.67,
+      "avg5": 64.998,
+      "slope5": 45.00000000000001,
+      "days70": 2,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -28919,13 +30764,36 @@
           },
           "upPct": 31.58,
           "downPct": 63.16
+        },
+        {
+          "date": "2026-12-08",
+          "n": 19,
+          "up": 18,
+          "down": 1,
+          "flat": 0,
+          "ma20": {
+            "valid": 19,
+            "above": 4,
+            "eligible": 19,
+            "pct": 21.05,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 19,
+            "above": 2,
+            "eligible": 19,
+            "pct": 10.53,
+            "insufficientCoverage": false
+          },
+          "upPct": 94.74,
+          "downPct": 5.26
         }
       ],
-      "latest": 15.79,
-      "avg5": 15.792000000000002,
-      "slope5": 11.582000000000003,
+      "latest": 21.05,
+      "avg5": 17.896,
+      "slope5": 11.580000000000002,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -29275,13 +31143,36 @@
           },
           "upPct": 40.91,
           "downPct": 40.91
+        },
+        {
+          "date": "2026-12-08",
+          "n": 44,
+          "up": 42,
+          "down": 2,
+          "flat": 0,
+          "ma20": {
+            "valid": 44,
+            "above": 12,
+            "eligible": 44,
+            "pct": 27.27,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 44,
+            "above": 5,
+            "eligible": 44,
+            "pct": 11.36,
+            "insufficientCoverage": false
+          },
+          "upPct": 95.45,
+          "downPct": 4.55
         }
       ],
-      "latest": 9.09,
-      "avg5": 10.454000000000002,
-      "slope5": 1.3620000000000019,
+      "latest": 27.27,
+      "avg5": 14.09,
+      "slope5": 4.543999999999999,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -29631,13 +31522,36 @@
           },
           "upPct": 64.29,
           "downPct": 28.57
+        },
+        {
+          "date": "2026-12-08",
+          "n": 28,
+          "up": 22,
+          "down": 6,
+          "flat": 0,
+          "ma20": {
+            "valid": 28,
+            "above": 7,
+            "eligible": 28,
+            "pct": 25.0,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 28,
+            "above": 8,
+            "eligible": 28,
+            "pct": 28.57,
+            "insufficientCoverage": false
+          },
+          "upPct": 78.57,
+          "downPct": 21.43
         }
       ],
-      "latest": 17.86,
-      "avg5": 15.716,
-      "slope5": -3.570000000000002,
+      "latest": 25.0,
+      "avg5": 17.857999999999997,
+      "slope5": 0.0,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -29987,13 +31901,36 @@
           },
           "upPct": 30.95,
           "downPct": 52.38
+        },
+        {
+          "date": "2026-12-08",
+          "n": 42,
+          "up": 18,
+          "down": 20,
+          "flat": 4,
+          "ma20": {
+            "valid": 42,
+            "above": 13,
+            "eligible": 42,
+            "pct": 30.95,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 42,
+            "above": 30,
+            "eligible": 42,
+            "pct": 71.43,
+            "insufficientCoverage": false
+          },
+          "upPct": 42.86,
+          "downPct": 47.62
         }
       ],
-      "latest": 35.71,
-      "avg5": 40.0,
-      "slope5": -20.0,
+      "latest": 30.95,
+      "avg5": 36.19,
+      "slope5": -20.952000000000012,
       "days70": 5,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -30343,13 +32280,36 @@
           },
           "upPct": 14.81,
           "downPct": 85.19
+        },
+        {
+          "date": "2026-12-08",
+          "n": 27,
+          "up": 26,
+          "down": 1,
+          "flat": 0,
+          "ma20": {
+            "valid": 27,
+            "above": 10,
+            "eligible": 27,
+            "pct": 37.04,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 27,
+            "above": 1,
+            "eligible": 27,
+            "pct": 3.7,
+            "insufficientCoverage": false
+          },
+          "upPct": 96.3,
+          "downPct": 3.7
         }
       ],
-      "latest": 7.41,
+      "latest": 37.04,
       "avg5": 33.332,
-      "slope5": 24.444000000000003,
+      "slope5": 17.036,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -30699,13 +32659,36 @@
           },
           "upPct": 19.35,
           "downPct": 80.65
+        },
+        {
+          "date": "2026-12-08",
+          "n": 31,
+          "up": 31,
+          "down": 0,
+          "flat": 0,
+          "ma20": {
+            "valid": 31,
+            "above": 6,
+            "eligible": 31,
+            "pct": 19.35,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 31,
+            "above": 1,
+            "eligible": 31,
+            "pct": 3.23,
+            "insufficientCoverage": false
+          },
+          "upPct": 100.0,
+          "downPct": 0.0
         }
       ],
-      "latest": 0.0,
-      "avg5": 8.387999999999998,
-      "slope5": 4.515999999999998,
+      "latest": 19.35,
+      "avg5": 10.968,
+      "slope5": 7.096,
       "days70": 0,
-      "daysTotal": 15,
+      "daysTotal": 16,
       "isCurrentR02": false
     },
     {
@@ -31055,13 +33038,36 @@
           },
           "upPct": 63.64,
           "downPct": 31.82
+        },
+        {
+          "date": "2026-12-08",
+          "n": 110,
+          "up": 101,
+          "down": 9,
+          "flat": 0,
+          "ma20": {
+            "valid": 110,
+            "above": 84,
+            "eligible": 110,
+            "pct": 76.36,
+            "insufficientCoverage": false
+          },
+          "ma50": {
+            "valid": 110,
+            "above": 48,
+            "eligible": 110,
+            "pct": 43.64,
+            "insufficientCoverage": false
+          },
+          "upPct": 91.82,
+          "downPct": 8.18
         }
       ],
-      "latest": 51.82,
-      "avg5": 36.362,
-      "slope5": 18.874000000000002,
-      "days70": 0,
-      "daysTotal": 15,
+      "latest": 76.36,
+      "avg5": 46.362,
+      "slope5": 26.692,
+      "days70": 1,
+      "daysTotal": 16,
       "isCurrentR02": false
     }
   ],
@@ -31070,85 +33076,85 @@
       "code": "sh000001",
       "secid": "1.000001",
       "name": "上证指数",
-      "asOf": "2026-12-07",
-      "close": 3600.62,
+      "asOf": "2026-12-08",
+      "close": 3639.59,
       "historyCount": 90,
-      "firstDate": "2026-07-27",
-      "lastDate": "2026-12-07",
+      "firstDate": "2026-07-28",
+      "lastDate": "2026-12-08",
       "provider": "Tencent",
       "source": "Tencent original index daily bars",
-      "ma50": 3688.4522,
-      "ma50Slope20": -3.354695
+      "ma50": 3682.2458,
+      "ma50Slope20": -3.40682
     },
     {
       "code": "sh000300",
       "secid": "1.000300",
       "name": "沪深300",
-      "asOf": "2026-12-07",
-      "close": 3994.11,
+      "asOf": "2026-12-08",
+      "close": 4013.84,
       "historyCount": 90,
-      "firstDate": "2026-07-27",
-      "lastDate": "2026-12-07",
+      "firstDate": "2026-07-28",
+      "lastDate": "2026-12-08",
       "provider": "Tencent",
       "source": "Tencent original index daily bars",
-      "ma50": 4124.3208,
-      "ma50Slope20": -4.968897
+      "ma50": 4113.8062,
+      "ma50Slope20": -4.990493
     },
     {
       "code": "sh000852",
       "secid": "1.000852",
       "name": "中证1000",
-      "asOf": "2026-12-07",
-      "close": 5980.25,
+      "asOf": "2026-12-08",
+      "close": 6175.06,
       "historyCount": 90,
-      "firstDate": "2026-07-27",
-      "lastDate": "2026-12-07",
+      "firstDate": "2026-07-28",
+      "lastDate": "2026-12-08",
       "provider": "Tencent",
       "source": "Tencent original index daily bars",
-      "ma50": 6552.6694,
-      "ma50Slope20": -8.396366
+      "ma50": 6520.844,
+      "ma50Slope20": -8.608201
     },
     {
       "code": "sz399006",
       "secid": "0.399006",
       "name": "创业板指",
-      "asOf": "2026-12-07",
-      "close": 2301.07,
+      "asOf": "2026-12-08",
+      "close": 2335.84,
       "historyCount": 90,
-      "firstDate": "2026-07-27",
-      "lastDate": "2026-12-07",
+      "firstDate": "2026-07-28",
+      "lastDate": "2026-12-08",
       "provider": "Tencent",
       "source": "Tencent original index daily bars",
-      "ma50": 2636.2502,
-      "ma50Slope20": -13.032184
+      "ma50": 2614.9752,
+      "ma50Slope20": -13.197118
     },
     {
       "code": "sh000688",
       "secid": "1.000688",
       "name": "科创50",
-      "asOf": "2026-12-07",
-      "close": 1328.37,
+      "asOf": "2026-12-08",
+      "close": 1366.16,
       "historyCount": 90,
-      "firstDate": "2026-07-27",
-      "lastDate": "2026-12-07",
+      "firstDate": "2026-07-28",
+      "lastDate": "2026-12-08",
       "provider": "Tencent",
       "source": "Tencent original index daily bars",
-      "ma50": 1344.5398,
-      "ma50Slope20": -8.70872
+      "ma50": 1338.7134,
+      "ma50Slope20": -8.686042
     }
   ],
   "dailyHistory": {
     "provider": "BaoStock",
     "adjustment": "qfq",
-    "cutoff": "2026-12-07",
+    "cutoff": "2026-12-08",
     "rawNativeAdjustment": "3",
-    "verifiedSessionCount": 64,
-    "archiveManifestSha256": "2f46f6f9987e088d3e88b42f9e7864aad1a558f21855d00d2c9a8c7f0e4e10a8"
+    "verifiedSessionCount": 65,
+    "archiveManifestSha256": "fd8bd4bfa348044190d2b6c12904080badf56933412e6b260eb0e60c5b40b068"
   },
   "validation": {
     "coveragePass": true,
     "independentCloseGatePassed": true,
-    "independentCloseChecked": 5109,
+    "independentCloseChecked": 5108,
     "independentCloseMismatchCount": 0,
     "completeDates": [
       "2026-09-01",
@@ -31214,20 +33220,21 @@
       "2026-12-02",
       "2026-12-03",
       "2026-12-04",
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-08"
     ],
     "basisMethodSource": "https://www.baostock.com/helpdocs/pdf/BaoStock%E5%A4%8D%E6%9D%83%E5%9B%A0%E5%AD%90%E7%AE%80%E4%BB%8B.pdf",
     "formula": "q[i-1] = q[i] * preclose[i] / close[i]",
     "failureCounts": {
       "missing_security_session": 18,
-      "suspended_at_cutoff": 3
+      "suspended_at_cutoff": 4
     },
     "nativeEvidence": {
-      "materialActionTransitions": 876,
-      "ordinaryTransitions": 320991,
+      "materialActionTransitions": 886,
+      "ordinaryTransitions": 326026,
       "suspendedHistoricalRows": 311,
-      "roundingNearMA20": 3,
-      "roundingNearMA50": 0
+      "roundingNearMA20": 5,
+      "roundingNearMA50": 1
     },
     "representativeQfqComparison": {
       "passed": true,
@@ -31240,28 +33247,22 @@
     },
     "replayedCloseChecks": [
       {
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-08",
         "universeCount": 5223,
         "independentCloseChecked": 5108,
-        "independentCloseMismatchCount": 0
-      },
-      {
-        "asOf": "2026-12-07",
-        "universeCount": 5223,
-        "independentCloseChecked": 5109,
         "independentCloseMismatchCount": 0
       }
     ],
     "denominatorEvidence": {
       "mode": "same-date-completed-provider-overview",
-      "referenceDate": "2026-12-07",
+      "referenceDate": "2026-12-08",
       "currentProviderSHSZCount": 5223,
-      "currentProviderUpdatedAt": "2026-12-07T16:15:00+08:00",
+      "currentProviderUpdatedAt": "2026-12-08T16:15:00+08:00",
       "denominatorNeverReduced": true
     }
   },
   "providerCounts": {
-    "BaoStock": 5109
+    "BaoStock": 5108
   },
   "publicationApproved": true,
   "publishable": true
