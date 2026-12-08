@@ -12,7 +12,7 @@
   const checkpoint = {settled:false,calendarOK:false,statusOK:false};
   let displayedCached = true;
   const archiveLabel = '历史归档（截至 11 月 12 日）';
-  let data, liveParticipation, activeRefresh, refreshQueued = false, attempt = null, midday = null, middayReadFailed = false, period = 'ma20', span = 30, search = '', sort = 'strength';
+  let data, liveParticipation, activeRefresh, refreshQueued = false, attempt = null, midday = null, middayReadFailed = false, period = 'ma20', span = 0, search = '', sort = 'strength';
   const point = value => value == null ? '—' : `${value > 0 ? '+' : ''}${value.toFixed(1)} 个百分点`;
   const fraction = m => m.pct==null ? '未取得该项数据' : m.valid==null ? '上游聚合值，未提供分子分母' : `${m.above} / ${m.valid} 只`;
   function validMidday(d) {
@@ -87,7 +87,7 @@
         cursor.setUTCDate(cursor.getUTCDate()+1);
         const date=cursor.toISOString().slice(0,10);if(date>=first)break;
         const entry=heatmapCalendar?.years?.[date.slice(0,4)];
-        if(entry && ![0,6].includes(cursor.getUTCDay()) && !entry.closures.some(([a,b])=>a<=date && date<=b))gaps.push({date,source:'gap'});
+        if(Array.isArray(entry?.closures) && ![0,6].includes(cursor.getUTCDay()) && !entry.closures.some(([a,b])=>a<=date && date<=b))gaps.push({date,source:'gap'});
       }
     }
     return [...older,...gaps,...current];
@@ -101,13 +101,19 @@
       : archiveReadFailed
         ? `历史归档读取失败，当前收盘数据可继续查看。 ${archiveRetry}`
         : '正在读取历史归档，读取后自动补入图表。';
-    return `<strong>${combined?'全部日期 · 按来源分段':archived?archiveLabel:'当前口径'}</strong><span>${esc(range)}</span><p>${combined?historyNote:archived?'旧来源：腾讯 / 东方财富日线，含 FFD 试验补源。':'当前已核验收盘快照。'} 折线与上方市场天气始终采用当前快照（截至 ${esc(data.asOf)}）。</p>${archive && chartMode!=='current'?`<p>归档灰格为原始缺失；旧全市场行仅 11 月 11–12 日有效。 <a href="/market-breadth-archive.json" download>下载历史归档</a></p>`:''}`;
+    return `<strong>${combined?'全部日期 · 按来源分段':archived?archiveLabel:'当前口径'}</strong><span>${esc(range)}</span> <button id="breadth-earliest" type="button">最早日期</button> <button id="breadth-latest" type="button">最新日期</button><p>${combined?historyNote:archived?'旧来源：腾讯 / 东方财富日线，含 FFD 试验补源。':'当前已核验收盘快照。'} 折线与上方市场天气始终采用当前快照（截至 ${esc(data.asOf)}）。</p>${archive && chartMode!=='current'?`<p>归档灰格为原始缺失；旧全市场行仅 11 月 11–12 日有效。 <a href="/market-breadth-archive.json" download>下载历史归档</a></p>`:''}`;
   }
   function updateChartContext() {
     const context=root.querySelector('#breadth-chart-context');
     if(!data || !context)return;
     context.innerHTML=chartContext();
     bindArchiveRetry();
+    const scroller=root.querySelector('.breadth-scroll');
+    const earliest=root.querySelector('#breadth-earliest'), latest=root.querySelector('#breadth-latest');
+    if(scroller && earliest && latest) {
+      earliest.onclick=()=>{scroller.scrollLeft=0;};
+      latest.onclick=()=>{scroller.scrollLeft=scroller.scrollWidth;};
+    }
   }
   function bindArchiveRetry() {
     const retry=root.querySelector('#breadth-archive-retry');
@@ -150,6 +156,8 @@
     return `<svg class="breadth-trend" viewBox="0 0 ${width} 180" role="img" aria-label="当前口径最近${rows.length}个交易日${esc(data.universeLabel || '全市场')}均线站上比例趋势">${[0,50,100].map(n=>`<line x1="40" y1="${145-n*1.2}" x2="${right}" y2="${145-n*1.2}" stroke="#ddd"/><text x="3" y="${149-n*1.2}" font-size="11">${n}%</text>`).join('')}${lines('ma20','#bd3b43')}${lines('ma50','#246b91')}<text x="40" y="173" font-size="11">${esc(rows[0]?.date)}</text><text x="${right}" y="173" text-anchor="end" font-size="11">${esc(data.asOf)}</text></svg>`;
   }
   function table() {
+    const scroller=root.querySelector('.breadth-scroll');
+    const {scrollLeft,scrollTop}=scroller;
     const columns=visibleColumns(), archiveOnly=!data || chartMode==='archive' && archive;
     const sources=archiveOnly?[archive]:chartMode==='all' && archive?[data,archive]:[data];
     const names=[...new Set(sources.flatMap(source=>source.rows.map(row=>row.industry)))].filter(name=>name.includes(search));
@@ -160,15 +168,18 @@
     columns.forEach(column=>{const group=groups.at(-1);if(group?.source===column.source)group.count++;else groups.push({source:column.source,count:1});});
     const labels={archive:'历史归档 · 腾讯/东财 + FFD 试验补源',gap:'缺少已核验数据',current:'当前口径 · 日线收益率复权'};
     const rows=[{name:(data || archive).universeLabel || '全市场',market:true},...names.map(name=>({name,market:false}))];
-    root.querySelector('.breadth-scroll').innerHTML=`<table class="breadth-table"><thead><tr class="breadth-source-row"><th>来源 / 口径</th>${groups.map(group=>`<th class="breadth-source-${group.source}" data-source="${group.source}" colspan="${group.count}">${esc(labels[group.source])}</th>`).join('')}</tr><tr class="breadth-date-row"><th>行业 / 日期</th>${columns.map((column,i)=>`<th data-date="${column.date}" data-source="${column.source}" class="${i>0 && column.source!==columns[i-1].source?'breadth-scope-boundary':''}">${esc(column.date.slice(5))}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr><th scope="row">${esc(row.name)}</th>${columns.map((column,i)=>{
+    scroller.innerHTML=`<table class="breadth-table"><thead><tr class="breadth-source-row"><th>来源 / 口径</th>${groups.map(group=>`<th class="breadth-source-${group.source}" data-source="${group.source}" colspan="${group.count}">${esc(labels[group.source])}</th>`).join('')}</tr><tr class="breadth-date-row"><th>行业 / 日期</th>${columns.map((column,i)=>`<th data-date="${column.date}" data-source="${column.source}" class="${i>0 && column.source!==columns[i-1].source?'breadth-scope-boundary':''}">${esc(column.date.slice(5))}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr><th scope="row">${esc(row.name)}</th>${columns.map((column,i)=>{
       const source=sourceSnapshot(column.source),series=row.market?source?.market:source?.rows.find(item=>item.industry===row.name)?.series;
       const value=series?.find(item=>item.date===column.date),metric=value?.[period] || {pct:null};
       const title=`${row.name} ${column.date} ${labels[column.source]} ${period.toUpperCase()}：${pct(metric.pct)}；${column.source==='gap'?'未取得已核验快照':fraction(metric)}`;
       return `<td data-source="${column.source}" class="${column.source==='gap'?'breadth-gap ':''}${i>0 && column.source!==columns[i-1].source?'breadth-scope-boundary':''}" style="background:${color(metric.pct)};color:${metric.pct!=null&&(metric.pct<20||metric.pct>=80)?'#fff':'#222'}"><button data-industry="${esc(row.name)}" data-market="${row.market}" data-date="${column.date}" data-source="${column.source}" title="${esc(title)}" aria-label="${esc(title)}">${metric.pct==null?'—':metric.pct.toFixed(0)}</button></td>`;
     }).join('')}</tr>`).join('')}</tbody></table>`;
-    root.querySelector('.breadth-scroll').scrollLeft=99999;
+    scroller.scrollLeft=scrollLeft;
+    scroller.scrollTop=scrollTop;
   }
   function render(cached=false) {
+    const before=root.querySelector('.breadth-scroll');
+    const scrollLeft=before?.scrollLeft || 0, scrollTop=before?.scrollTop || 0;
     displayedCached=cached;
     const latest=data.market.at(-1), old=data.market.at(-6), delta=old?.ma20.pct!=null && latest.ma20.pct!=null ? latest.ma20.pct-old.ma20.pct : null;
     const fresh=window.MarketWeather.freshness(data,new Date(),attempt);
@@ -178,7 +189,7 @@
       ['MA50 站上比例',pct(latest.ma50.pct),partial?'当前MA50未完整取得，不使用旧值':fraction(latest.ma50)],
       ['MA20 较5交易日前',delta==null?'—':`${delta>0?'+':''}${delta.toFixed(1)} 点`,'百分点变化'],
       ['收盘上涨比例',pct(latest.upPct),`${latest.up}涨 / ${latest.down}跌 / ${latest.flat}平`]
-    ].map(([label,value,note])=>`<div class="breadth-stat"><span class="breadth-note">${label}</span><strong>${value}</strong><span class="breadth-note">${note}</span></div>`).join('')}</div><div class="breadth-legend"><span><i style="background:#bd3b43"></i>MA20</span><span><i style="background:#246b91"></i>MA50</span><span>全市场等权站上比例</span></div><div class="breadth-controls"><label>数据范围<select id="breadth-dataset"><option value="all">全部日期（默认）</option><option value="current">当前口径（${data.dates.length} 个交易日）</option><option value="archive" ${archive?'':'disabled'}>${archiveLabel}${archive?` · ${archive.dates.length} 个交易日`:' · 暂未取得'}</option></select></label><label>均线<select id="breadth-period"><option value="ma20">MA20</option><option value="ma50">MA50</option></select></label><label>区间<select id="breadth-span"><option value="30">30个交易日</option><option value="20">20个交易日</option><option value="10">10个交易日</option><option value="0">全部日期</option></select></label><label>行业<input id="breadth-search" type="search" placeholder="搜索行业"></label><label>排序<select id="breadth-sort"><option value="strength">最新宽度从高到低</option><option value="name">行业名称</option></select></label></div><div id="breadth-chart-context" class="breadth-chart-context" aria-live="polite">${chartContext()}</div>${trend()}${heatmapLegend}${heatmapGrid}<p id="breadth-scope-note" class="breadth-note">沪深京 ${data.universeCount} 只 · 同日历史覆盖 ${data.latestHistoryCount} 只（${data.coveragePct}%） · ${data.rows.length} 个行业 · ${esc(data.source)}</p><details id="breadth-chart-method" class="breadth-note"><summary>计算口径与数据范围</summary><p>${esc(data.method)}</p><p>收盘后更新；未取得当天收盘数据时显示最近可用交易日。宽度为参与程度，不能独立确定买点。采集时间：${esc(data.generatedAt)}</p></details>`;
+    ].map(([label,value,note])=>`<div class="breadth-stat"><span class="breadth-note">${label}</span><strong>${value}</strong><span class="breadth-note">${note}</span></div>`).join('')}</div><div class="breadth-legend"><span><i style="background:#bd3b43"></i>MA20</span><span><i style="background:#246b91"></i>MA50</span><span>全市场等权站上比例</span></div><div class="breadth-controls"><label>数据范围<select id="breadth-dataset"><option value="all">全部日期（默认）</option><option value="current">当前口径（${data.dates.length} 个交易日）</option><option value="archive" ${archive?'':'disabled'}>${archiveLabel}${archive?` · ${archive.dates.length} 个交易日`:' · 暂未取得'}</option></select></label><label>均线<select id="breadth-period"><option value="ma20">MA20</option><option value="ma50">MA50</option></select></label><label>区间<select id="breadth-span"><option value="0">全部日期</option><option value="30">最近30个交易日</option><option value="20">最近20个交易日</option><option value="10">最近10个交易日</option></select></label><label>行业<input id="breadth-search" type="search" placeholder="搜索行业"></label><label>排序<select id="breadth-sort"><option value="strength">最新宽度从高到低</option><option value="name">行业名称</option></select></label></div><div id="breadth-chart-context" class="breadth-chart-context" aria-live="polite">${chartContext()}</div>${trend()}${heatmapLegend}${heatmapGrid}<p id="breadth-scope-note" class="breadth-note">沪深京 ${data.universeCount} 只 · 同日历史覆盖 ${data.latestHistoryCount} 只（${data.coveragePct}%） · ${data.rows.length} 个行业 · ${esc(data.source)}</p><details id="breadth-chart-method" class="breadth-note"><summary>计算口径与数据范围</summary><p>${esc(data.method)}</p><p>收盘后更新；未取得当天收盘数据时显示最近可用交易日。宽度为参与程度，不能独立确定买点。采集时间：${esc(data.generatedAt)}</p></details>`;
     for (const [id,value] of [['period',period],['span',span],['search',search],['sort',sort]]) root.querySelector('#breadth-'+id).value=value;
     if(data.dataMode==='public-aggregates'){
       root.querySelector('.breadth-head .breadth-note').textContent=`${data.asOf} 行业MA20 · 在线备用模式 · 全市场均线待逐股校验`;
@@ -194,6 +205,9 @@
     root.querySelector('#breadth-sort').onchange=e=>{sort=e.target.value;table();};
     bindHeatmapDetails();
     updateCharts();
+    const scroller=root.querySelector('.breadth-scroll');
+    scroller.scrollLeft=scrollLeft;
+    scroller.scrollTop=scrollTop;
   }
   function bindHeatmapDetails() {
     const dialog=root.querySelector('dialog');
@@ -240,6 +254,14 @@
     if(!liveParticipation || Date.parse(p.updatedAt)>=Date.parse(liveParticipation.updatedAt))liveParticipation=p;
   }
   function restoreArchive() {
+    try {
+      const embedded=JSON.parse(document.getElementById('market-breadth-archive-seed')?.textContent);
+      if(validArchive(embedded?.archive)) {
+        archive=embedded.archive;
+        heatmapCalendar=embedded.calendar || null;
+        return;
+      }
+    } catch { /* The regular archive loading path remains available. */ }
     try {
       const saved=JSON.parse(localStorage.getItem(archiveCacheKey));
       if(validArchive(saved))archive=saved;
