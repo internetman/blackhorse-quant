@@ -37,6 +37,10 @@
       "destination": "/api/m2-history.py"
     },
     {
+      "source": "/m2-plan",
+      "destination": "/m2-plan.html"
+    },
+    {
       "source": "/m2-table",
       "destination": "/m2-table.html"
     },

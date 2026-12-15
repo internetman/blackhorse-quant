@@ -8,6 +8,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c1118'/%3E%3Cpath d='M5 22 12 14l5 4 10-11' fill='none' stroke='%2398e59b' stroke-width='3'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="m2-styles.css?v=20260824-manual-archive" />
     <link rel="stylesheet" href="m2-daily-candidates.css" />
+    <link rel="stylesheet" href="/m2-plan.css" />
   </head>
   <body>
     <div class="noise"></div>
@@ -16,7 +17,7 @@
         <div class="brand-mark"><span>M2</span><i></i></div>
         <div class="rail-label">MARKET METHOD</div>
         <nav class="rail-nav" aria-label="主导航">
-          <a class="active" href="#overview"><span class="nav-dot"></span>今日雷达</a>
+          <a class="active" href="#m2-plan"><span class="nav-dot"></span>次日预案</a>
           <a href="/m2-table"><span class="nav-dot"></span>导入表格 ↗</a>
           <a href="/zrt"><span class="nav-dot"></span>六步复盘 ↗</a>
           <a href="#watchlist"><span class="nav-dot"></span>候选足迹</a>
@@ -37,14 +38,13 @@
             <a href="/zrt" style="display:inline-block;margin-top:15px;color:#98e59b;font-size:14px;white-space:nowrap;text-decoration:none">六步复盘 ↗</a>
           </div>
           <div class="topbar-meta">
-            <div class="last-sync"><span class="live-dot"></span><span id="lastSync">结构快照读取中</span></div>
-            <div class="quote-sync" id="quoteSync">选股快照读取中…</div>
-            <div class="history-sync" id="historySync">VCP 图表读取中…</div>
+            <a class="radar-link" href="/m2-plan">次日预案 <span>↗</span></a>
             <a class="radar-link" href="/radar">R02 板块雷达 <span>↗</span></a>
             <button class="refresh-button" type="button" onclick="window.location.reload()">刷新数据 <span>↗</span></button>
           </div>
         </header>
 
+        <section id="m2-plan" class="plan-root" aria-label="M2 收盘复盘与次日预案"><p>正在核验最近交易日…</p></section>
         <section id="overview" class="market-banner">
           <div class="market-status-wrap">
             <div class="status-orb yellow"></div>
@@ -59,13 +59,20 @@
         </section>
 
         <section id="derivedPilot" class="content-section" hidden aria-label="独立四板块试跑"></section>
+        <details class="legacy-footprints"><summary>正式初筛记录 · 仅列完整运行，和次日挂单分开</summary>
         <section id="daily-candidates" class="content-section" aria-labelledby="dailyCandidateTitle">
           <div class="section-heading"><div><div class="section-kicker">AUTOMATED REVIEW CANDIDATES</div><h2 id="dailyCandidateTitle">正式每日候选</h2></div></div>
           <div id="dailyCandidateContent" aria-live="polite"><p>每日候选读取中；下方为原导入记录。</p></div>
         </section>
 
+        </details>
         <details id="legacyFootprints" class="legacy-footprints">
           <summary>历史导入与归档 <span id="legacySnapshotDate">日期待核</span> · 默认收起，非当前自动候选</summary>
+        <div class="topbar-meta" style="margin-top:18px">
+            <div class="last-sync"><span class="live-dot"></span><span id="lastSync">结构快照读取中</span></div>
+            <div class="quote-sync" id="quoteSync">选股快照读取中…</div>
+            <div class="history-sync" id="historySync">VCP 图表读取中…</div>
+        </div>
         <section class="decision-grid">
           <article class="decision-card featured-card">
             <div class="card-topline"><span class="section-kicker">IMPORTED SNAPSHOT</span><span class="status-chip neutral">NO TRIGGER</span></div>
@@ -157,6 +164,7 @@
     <script src="m2-sector-map.js?v=20260825-close"></script>
     <script src="m2-valuation-map.js?v=20260825-close"></script>
     <script src="m2-archive.js?v=20260824-manual-archive"></script>
+    <script src="/m2-plan.js"></script>
     <script src="m2-daily-candidates.js"></script>
     <script src="m2-pilot-view.js"></script>
     <script src="m2-app.js?v=20260824-manual-archive"></script>
