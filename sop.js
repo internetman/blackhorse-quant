@@ -80,11 +80,11 @@ async function start(){
  $('#notice').classList.toggle('warn',today!==day||!!requested);
  if(/^#s[1-6]$/.test(location.hash))$(location.hash).scrollIntoView();
  }catch(err){
- $('#notice').innerHTML='该日复盘暂不可用。<a href="/sop">查看最新报告 ↗</a>';
+ $('#notice').innerHTML='该日复盘暂不可用。<a href="/zrt">查看最新报告 ↗</a>';
  $('#notice').classList.add('warn');$('#report').hidden=true;
  }finally{$('#day').disabled=false;$('#reload').disabled=false}
 }
-$('#day').onchange=()=>{location.assign('/sop'+($('#day').value?'?date='+encodeURIComponent($('#day').value):''))};
+$('#day').onchange=()=>{location.assign('/zrt'+($('#day').value?'?date='+encodeURIComponent($('#day').value):''))};
 $('#reload').onclick=()=>location.reload();
 start();
 

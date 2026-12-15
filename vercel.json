@@ -41,12 +41,19 @@
       "destination": "/m2-table.html"
     },
     {
-      "source": "/sop",
-      "destination": "/sop.html"
+      "source": "/zrt",
+      "destination": "/zrt.html"
     },
     {
       "source": "/(.*)",
       "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/sop",
+      "destination": "/zrt",
+      "permanent": true
     }
   ]
 }
