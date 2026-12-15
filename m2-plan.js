@@ -63,6 +63,24 @@
       result.textContent=n==null?'请核准风险预算及费用预留。':!n?'不足最低交易单位，放弃。':'测算上限 '+nums(n)+' 股，按最高限价约 '+fmt(n*plan.limit)+' 元。非成交保证。';
     });
   }
+  // The formal list is published only for completed screens. A partial run has no such file.
+  function syncFormal(s){
+    const dst=document.getElementById('dailyCandidateContent');
+    if(!dst||s.date!==latest||dst.dataset.date===s.date)return;
+    if(dst.dataset.date&&dst.dataset.date!==s.date){
+      dst.replaceChildren();put(dst,'p','收盘日已切换，请刷新页面获取新一期正式初筛记录。','daily-meta');
+      return;
+    }
+    if(!s.complete){
+      dst.replaceChildren();put(dst,'p',s.date+' 仅完成限定范围复核，未发布完整初筛名单。请查看上方趋势样本和量价明细。','daily-warning');
+      return;
+    }
+    dst.dataset.date=s.date;
+    const loader=document.createElement('script');
+    loader.src='/m2-daily-candidates.js';
+    loader.onerror=()=>{dst.textContent='正式初筛读取失败，请刷新重试。'};
+    document.body.append(loader);
+  }
   let selected='',status='',latest='',current=null,calendar,dates=[],serial=0;
   const read=async url=>{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('missing');return r.json()};
   function state(s){
@@ -135,8 +153,8 @@
       calendar=cal;globalThis.MarketWeather.setCalendar(cal);
       dates=ds;latest=ds[0];
       if(quiet&&JSON.stringify(v)===JSON.stringify(current)&&status===state(v))return;
-      current=v;display(v);
-    }catch(_){if(id!==serial)return;current=null;host.replaceChildren();put(host,'strong','预案或交易日历暂时无法核实，请勿使用旧参数。','stale');put(host,'button','重新加载').onclick=()=>load()}
+      current=v;display(v);syncFormal(v);
+    }catch(_){if(id!==serial)return;current=null;host.replaceChildren();const d=document.getElementById('dailyCandidateContent');if(d&&!d.dataset.date)d.textContent='最新复核状态待确认。';put(host,'strong','预案或交易日历暂时无法核实，请勿使用旧参数。','stale');put(host,'button','重新加载').onclick=()=>load()}
   }
   globalThis.M2Archive?.subscribe(()=>{if(current)display(current)});
   setInterval(()=>{if(current&&status!==state(current))display(current)},15000);
