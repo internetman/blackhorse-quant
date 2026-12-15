@@ -41,6 +41,10 @@
       "destination": "/m2-table.html"
     },
     {
+      "source": "/sop",
+      "destination": "/sop.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
