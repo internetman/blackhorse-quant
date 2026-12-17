@@ -29,3 +29,14 @@ footer.frame{margin:32px auto 0;padding:22px 0 48px;border-top:1px solid var(--l
 nav{gap:0;padding:12px 0}nav i{display:none}nav a{font-size:14px}td,th{padding:10px;font-size:13px}.chart{border-top:1px solid #31434b;padding-top:12px}
 section{margin:25px 0}section h2{font-size:19px}.hero p,section p{font-size:14px}button,select{padding:7px 10px}.actions input{font-size:16px;width:100%;flex-basis:100%}.heat span{width:29px}.chart svg{max-height:155px}#notice{font-size:13px}.line.title{gap:6px}.dim{font-size:12px}}
 @media(max-width:360px){h1{font-size:22px}.frame{width:94%}.dates select{max-width:134px}.links{gap:8px}.logo{font-size:13px}}
+.plan .target,.signal{color:var(--gold);font-weight:600}
+.plan .target{font-size:14px;letter-spacing:.04em}
+.plan h2{font-weight:650;margin:8px 0 12px}
+.plan p+p{margin-top:4px}
+.plan .footnote{color:#aec2c5;font-size:13px;margin-top:12px}
+.signals{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.signals a{padding:5px 9px;border:1px solid #4c736c;border-radius:6px;color:var(--green)}
+.signals small{font:12px var(--mono)}
+.plan+.metrics{border-top:1px solid #31434b;padding-top:13px;margin-top:16px}
+#s1 strong{color:var(--text)}
+@media(max-width:760px){#stocks :is(th,td):nth-child(-n+4){padding-inline:7px}.plan .footnote{font-size:12px}}
