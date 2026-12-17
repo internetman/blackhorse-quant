@@ -40,3 +40,4 @@ section{margin:25px 0}section h2{font-size:19px}.hero p,section p{font-size:14px
 .plan+.metrics{border-top:1px solid #31434b;padding-top:13px;margin-top:16px}
 #s1 strong{color:var(--text)}
 @media(max-width:760px){#stocks :is(th,td):nth-child(-n+4){padding-inline:7px}.plan .footnote{font-size:12px}}
+.plan .why{display:inline-block;color:var(--green);font-size:13px;margin-top:8px;padding:3px 0}

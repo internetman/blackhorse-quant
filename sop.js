@@ -64,7 +64,8 @@ function planPanel(d,plan,leaders){
  return '<div class="plan"><div class="target">开仓结论　/　'+(plan.session?'适用 '+esc(plan.session):'下一交易日')+'</div>'+
   '<h2>'+plan.title+'</h2><p>'+plan.reason+'</p>'+
   (names?'<div class="signals">'+names+'</div>':(!plan.status&&detail?'<p>'+detail+'。</p>':''))+
-  '<div class="footnote">依据 '+esc(d.day)+' 收盘数据 · 仅评估新开仓 · 不自动下单</div></div>';
+  '<div class="footnote">依据 '+esc(d.day)+' 收盘数据 · 仅评估新开仓 · 不自动下单</div>'+
+  '<a class="why" href="#s2">查看逐股结论 ↓</a>　<a class="why" href="#s4">核对确认条件 ↓</a></div>';
 }
 function draw(d,plan){
  const focus=d.sectors.filter(x=>x.focus),top=focus[0], leaders=d.stocks.filter(x=>x.leader),
@@ -83,7 +84,7 @@ function draw(d,plan){
  const watch='<p>'+focus.length+' 个重点行业，初选 '+d.fresh+' 只，继续观察 '+(d.initial-d.fresh)+' 只。日线通过核验 '+d.stocks.length+' 只。新高指收盘超过此前 20 日最高价。</p><div class="actions"><button id="qualified">强势候选 '+leaders.length+'</button><button id="all">全部初选 '+d.stocks.length+'</button><select id="group" aria-label="行业筛选"><option value="">全部行业</option>'+groups.map(g=>'<option>'+esc(g)+'</option>').join('')+'</select><input type="search" id="q" aria-label="搜索股票" placeholder="股票名称或代码"></div><div id="stocks"></div><p class="dim">当日量能倍数以此前 5 日均量为基准，回调是否缩量按第 03 步计算。左右滑动查看说明。标“续”的股票为前期候选。</p>';
  const retrace='<p>价格守住 20 日线和上行的 60 日线，回调 1 至 '+cfg.最长回调天数+' 天，均量不超过截至前高的 5 日均量的 '+pc(cfg.缩量上限*100,0)+'%。</p>'+
  (dip.length?table('股票 进度 回调天数 缩量比 收盘 区间高点 区间低点',dip.map(x=>[stock(x),esc(x.stage),x.days,pc(x.dipVol*100),num(x.close),num(x.level),num(x.floor)])):empty('没有满足强度和缩量回调条件的股票。'));
- const confirm='<p>回调后收阳越过区间高点，量能达到前 5 日均量的 '+cfg.确认放量倍数+' 倍，偏离不超过 '+cfg.确认最大延伸百分比+'%，且日内未跌破回调低点。</p>'+
+ const confirm='<p>强势股先完成合格的缩量回调，再收阳越过回调区间高点，量能达到前 5 日均量的 '+cfg.确认放量倍数+' 倍，偏离不超过 '+cfg.确认最大延伸百分比+'%，且日内未跌破回调低点。风险市暂停开仓。信号仅适用于下一交易日，收盘后失效。</p>'+
  (ok.length?table('股票 开仓结论 行业 收盘 区间高点 区间低点 量能倍数',ok.map(x=>[stock(x),plan.row(x),esc(x.group),num(x.close),num(x.level),num(x.floor),num(x.vol)])):empty('确认名单为空。领涨本身不构成量价确认。'));
  const verify='<p>跟踪此前 '+d.lookback+' 个交易日的确认样本。以信号日收盘为起点，复核后续表现。以下为模拟观察。</p>'+
  (d.records.length?table('股票 信号日 观察起点 收盘 至今变化 结构低点 验证状态',d.records.map(x=>[stock(x),esc(x.date),num(x.entry),num(x.price),signed(x.profit),num(x.floor),esc(x.result)])):empty('历史日报中还没有进入验证期的样本。'));
