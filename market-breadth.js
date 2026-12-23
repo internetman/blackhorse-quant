@@ -119,7 +119,7 @@
     const retry=root.querySelector('#breadth-archive-retry');
     if(retry)retry.onclick=loadArchive;
   }
-  function updateHeatmap() {
+  function updateHeatmap(position) {
     if(!data || !root.querySelector('#breadth-chart-context') || !root.querySelector('.breadth-scroll'))return;
     updateChartContext();
     const view=chartMode==='archive' && archive?archive:data;
@@ -127,7 +127,7 @@
       ? `${view.rows.length}个行业MA20聚合值 · beta有效报价${view.participation.n}只 · 未取得全市场均线分母，不推算覆盖率`
       : `${view.universeLabel || '沪深京'} ${view.universeCount} 只 · 同日历史覆盖 ${view.latestHistoryCount} 只（${view.coveragePct}%） · ${view.rows.length} 个行业${view.excludedMarkets?.length?' · 北交所未覆盖':''} · ${view.source}`;
     root.querySelector('#breadth-chart-method').innerHTML=`<summary>计算口径与数据范围</summary><p>当前：${esc(data.method)} · 采集 ${esc(data.generatedAt)}</p>${archive && chartMode!=='current'?`<p>历史归档：${esc(archive.method)} · 采集 ${esc(archive.generatedAt)}</p>`:''}<p>同名行业分别展示各来源原值；不拼接全市场曲线，不以灰格推算数据。宽度不能独立确定买点。</p>`;
-    table();
+    table(position);
   }
   function updatePeriodPicker() {
     const partial=!data || data.availableMetrics && !data.availableMetrics.includes('ma50');
@@ -137,13 +137,13 @@
     const ma50=select.querySelector('option[value="ma50"]');
     select.value=period;ma50.disabled=Boolean(partial && !archiveMA50);ma50.textContent=ma50.disabled?'MA50（数据未完整取得）':'MA50';
   }
-  function updateCharts() {
+  function updateCharts(position) {
     const partial=data.availableMetrics && !data.availableMetrics.includes('ma50');
     updatePeriodPicker();
     root.querySelector('.breadth-trend').outerHTML=trend();
     root.querySelector('.breadth-legend span:last-child').textContent=`${data.universeLabel || '全市场'}等权站上比例 · 当前口径`;
     root.querySelector('.breadth-legend span:nth-child(2)').innerHTML=`<i style="background:#246b91"></i>${partial?'MA50（当前未完整取得）':'MA50'}`;
-    updateHeatmap();
+    updateHeatmap(position);
   }
   function trend() {
     const width=Math.max(280,root.clientWidth),right=width-12,rows=span>0?data.market.slice(-span):data.market;
@@ -155,9 +155,15 @@
     };
     return `<svg class="breadth-trend" viewBox="0 0 ${width} 180" role="img" aria-label="当前口径最近${rows.length}个交易日${esc(data.universeLabel || '全市场')}均线站上比例趋势">${[0,50,100].map(n=>`<line x1="40" y1="${145-n*1.2}" x2="${right}" y2="${145-n*1.2}" stroke="#ddd"/><text x="3" y="${149-n*1.2}" font-size="11">${n}%</text>`).join('')}${lines('ma20','#bd3b43')}${lines('ma50','#246b91')}<text x="40" y="173" font-size="11">${esc(rows[0]?.date)}</text><text x="${right}" y="173" text-anchor="end" font-size="11">${esc(data.asOf)}</text></svg>`;
   }
-  function table() {
+  function heatmapPosition() {
+    const grid=root.querySelector('.breadth-scroll');
+    if(!grid)return {left:null,top:0};
+    // Stay at the latest date as new columns arrive, unless the reader scrolled back.
+    const atLatest=grid.scrollWidth-grid.clientWidth-grid.scrollLeft<=1;
+    return {left:atLatest?null:grid.scrollLeft,top:grid.scrollTop};
+  }
+  function table(position=heatmapPosition()) {
     const scroller=root.querySelector('.breadth-scroll');
-    const {scrollLeft,scrollTop}=scroller;
     const columns=visibleColumns(), archiveOnly=!data || chartMode==='archive' && archive;
     const sources=archiveOnly?[archive]:chartMode==='all' && archive?[data,archive]:[data];
     const names=[...new Set(sources.flatMap(source=>source.rows.map(row=>row.industry)))].filter(name=>name.includes(search));
@@ -174,12 +180,11 @@
       const title=`${row.name} ${column.date} ${labels[column.source]} ${period.toUpperCase()}：${pct(metric.pct)}；${column.source==='gap'?'未取得已核验快照':fraction(metric)}`;
       return `<td data-source="${column.source}" class="${column.source==='gap'?'breadth-gap ':''}${i>0 && column.source!==columns[i-1].source?'breadth-scope-boundary':''}" style="background:${color(metric.pct)};color:${metric.pct!=null&&(metric.pct<20||metric.pct>=80)?'#fff':'#222'}"><button data-industry="${esc(row.name)}" data-market="${row.market}" data-date="${column.date}" data-source="${column.source}" title="${esc(title)}" aria-label="${esc(title)}">${metric.pct==null?'—':metric.pct.toFixed(0)}</button></td>`;
     }).join('')}</tr>`).join('')}</tbody></table>`;
-    scroller.scrollLeft=scrollLeft;
-    scroller.scrollTop=scrollTop;
+    scroller.scrollLeft=position.left ?? scroller.scrollWidth;
+    scroller.scrollTop=position.top;
   }
   function render(cached=false) {
-    const before=root.querySelector('.breadth-scroll');
-    const scrollLeft=before?.scrollLeft || 0, scrollTop=before?.scrollTop || 0;
+    const position=heatmapPosition();
     displayedCached=cached;
     const latest=data.market.at(-1), old=data.market.at(-6), delta=old?.ma20.pct!=null && latest.ma20.pct!=null ? latest.ma20.pct-old.ma20.pct : null;
     const fresh=window.MarketWeather.freshness(data,new Date(),attempt);
@@ -204,10 +209,7 @@
     root.querySelector('#breadth-search').oninput=e=>{search=e.target.value.trim();table();};
     root.querySelector('#breadth-sort').onchange=e=>{sort=e.target.value;table();};
     bindHeatmapDetails();
-    updateCharts();
-    const scroller=root.querySelector('.breadth-scroll');
-    scroller.scrollLeft=scrollLeft;
-    scroller.scrollTop=scrollTop;
+    updateCharts(position);
   }
   function bindHeatmapDetails() {
     const dialog=root.querySelector('dialog');
@@ -223,6 +225,7 @@
     };
   }
   function renderReferenceOnly() {
+    const position=heatmapPosition();
     const references=validMidday(midday) || validParticipation(liveParticipation);
     const historical=archive
       ? `<section aria-label="历史市场宽度热力图"><h3>${archiveLabel}</h3><p class="breadth-note">历史收盘宽度仅供回看。 <a href="/market-breadth-archive.json" download>下载历史归档</a></p><div class="breadth-controls"><label>均线<select id="breadth-period"><option value="ma20">MA20</option><option value="ma50">MA50</option></select></label></div>${heatmapLegend}${heatmapGrid}</section>`
@@ -232,7 +235,7 @@
       updatePeriodPicker();
       root.querySelector('#breadth-period').onchange=e=>{period=e.target.value;table();};
       bindHeatmapDetails();
-      table();
+      table(position);
     } else bindArchiveRetry();
   }
   const partialSnapshot = value => value.dataMode === 'public-aggregates';

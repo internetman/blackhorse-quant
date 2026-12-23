@@ -4,7 +4,12 @@ const saved=new Map();
 let source=fs.readFileSync('market-breadth.js','utf8');
 source=source.replace('  try{const saved=JSON.parse(localStorage.getItem(cacheKey));',`  checkpoint.settled=checkpoint.calendarOK=checkpoint.statusOK=true;globalThis.hooks={validArchive,sourceSnapshot,chartContext,heatmapColumns,visibleColumns,trend,table,weather,refresh,loadArchive,restoreArchive,updateChartContext,initialSpan:span,set:(current,history,mode='all',days=30)=>{data=current;archive=history;chartMode=mode;span=days;},calendar:value=>{heatmapCalendar=value;},stubRender:fn=>{render=fn;}};return;
   try{const saved=JSON.parse(localStorage.getItem(cacheKey));`);
-const scrolling={set innerHTML(value){html=value;},scrollLeft:0,scrollTop:0,scrollWidth:2500};
+const scrolling={
+ set innerHTML(value){html=value;this.scrollWidth=this.nextWidth;},
+ clientWidth:800,scrollWidth:800,nextWidth:2500,scrollTop:0,left:0,
+ get scrollLeft(){return this.left;},
+ set scrollLeft(value){this.left=Math.min(value,this.scrollWidth-this.clientWidth);}
+};
 const archiveOption={disabled:true,textContent:''},periodOption={disabled:true,textContent:''},periodSelect={querySelector:()=>periodOption},context={innerHTML:''},scope={},method={},retry={};
 const dialog={querySelector:()=>({})};
 const earliest={},latest={};
@@ -30,6 +35,7 @@ for(const modify of [d=>d.scopeVersion=current.scopeVersion,d=>d.dates.reverse()
 }
 const before=JSON.stringify(current),archiveBefore=JSON.stringify(archive);
 ctx.hooks.set(current,null);ctx.hooks.table();
+assert.equal(scrolling.scrollLeft,1700,'first draw opens at the newest date');
 assert.equal(ctx.hooks.visibleColumns().length,6,'current region renders immediately before optional history');
 ctx.hooks.set(current,archive);ctx.hooks.table();
 const visible=ctx.hooks.visibleColumns();
@@ -130,10 +136,15 @@ assert.equal(ctx.hooks.heatmapColumns().find(c=>c.date==='2026-11-11').source,'c
  assert.equal(ctx.hooks.visibleColumns().length,38);
  assert(html.includes('data-date="2026-09-28"'));assert(html.includes('data-date="2026-11-25"'));
  assert(html.includes('data-date="2026-11-13" data-source="gap"'));
- assert.equal(scrolling.scrollLeft,0,'the first render starts at the earliest date');
+ assert.equal(scrolling.scrollLeft,1700,'all dates remain available with the latest in view');
+ scrolling.nextWidth+=42;
+ ctx.hooks.table();assert.equal(scrolling.scrollLeft,1742,'follow new columns at the right edge');
+ scrolling.scrollLeft=314;scrolling.scrollTop=225;
+ scrolling.nextWidth+=42;
+ ctx.hooks.table();assert.equal(scrolling.scrollLeft,314,'keep the date being reviewed');
+ assert.equal(scrolling.scrollTop,225);
  ctx.hooks.updateChartContext();
- latest.onclick();assert.equal(scrolling.scrollLeft,scrolling.scrollWidth);
- ctx.hooks.table();assert.equal(scrolling.scrollLeft,scrolling.scrollWidth,'drawing preserves the user’s horizontal position');
- earliest.onclick();assert.equal(scrolling.scrollLeft,0);
+ earliest.onclick();ctx.hooks.table();assert.equal(scrolling.scrollLeft,0,'keep the earliest date when selected');
+ latest.onclick();assert.equal(scrolling.scrollLeft,1784);
  console.log('Default combined heatmap, source boundaries, real gaps, chart isolation and nonblocking loading passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
