@@ -59,3 +59,47 @@
  .plan-root .issue .muted {font-size:12px}
  .plan-root .stock .line {gap:5px}
 }
+
+/* Two independent screens; the formal ticket stays above this panel. */
+.plan-root .parallel{border:var(--rim);border-top:0;background:#101a23;padding:clamp(14px,2.15vw,25px);padding-bottom:0;scroll-margin-top:18px}
+.plan-root .trial-title h3{margin:0;font-size:18px}
+.plan-root .trial-count{font-size:13px;color:#c7d7df}
+.plan-root .trial-track{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;margin-top:12px}
+.plan-root .trial-track i{height:4px;background:#30404e}
+.plan-root .trial-track .done{background:#75d0bd}
+.plan-root .trial-track .gap{background:#d99c66}
+.plan-root .parallel p{margin:7px 0 12px}
+.plan-root .compare-grid{display:grid;grid-template-columns:minmax(79px,1fr) repeat(5,minmax(0,1fr));align-items:stretch;text-align:right;margin:12px 0 16px}
+.plan-root .compare-grid>*{padding:7px 14px;border-bottom:var(--rim);display:flex;align-items:center;justify-content:flex-end}
+.plan-root .compare-grid>:nth-child(6n+1){justify-content:flex-start}
+.plan-root .compare-grid span{color:var(--soft);font-size:13px;padding-top:0}
+.plan-root .compare-grid b{font:500 21px var(--mono)}
+.plan-root .compare-grid .base{background:#16222e;color:#b7d9fa}
+.plan-root .compare-grid .wide{background:#122827;color:#98ead1}
+.plan-root .trial-text{border-left:2px solid #6fceba;padding:0 0 0 14px;margin:12px 0 14px}
+.plan-root .trial-text strong{color:#98ead1;font-weight:600}
+.plan-root .trial-text p{color:#dce6e6;margin:3px 0 9px}
+.plan-root .diff-strip{display:grid;grid-template-columns:110px 1fr;align-items:baseline;gap:8px;padding:4px 0}
+.plan-root .diff-strip span{color:var(--soft);font-size:13px}
+.plan-root .parallel details{border:0;border-top:var(--rim);padding:0;background:none}
+.plan-root .parallel .diff-strip+details{margin-top:12px}
+.plan-root .parallel summary{padding:11px 0;font-size:14px}
+.plan-root .parallel details[open]{padding-bottom:9px}
+.plan-root .parallel details h3{margin-top:14px}
+.plan-root .trial-tabs{display:flex;align-items:stretch;border-top:var(--rim);gap:20px;margin-top:4px}
+.plan-root .trial-tabs button{cursor:pointer;margin:0;padding:12px 6px;background:none;border-radius:0;color:var(--soft);font:inherit;font-weight:600;border:0;border-bottom:3px solid transparent}
+.plan-root .trial-tabs button[aria-pressed=true]{border-color:var(--blue);color:#b7d9fa}
+.plan-root .trial-tabs button[data-view=wide][aria-pressed=true]{border-color:#6fceba;color:#98ead1}
+.plan-root .trial-tabs button:focus-visible{outline:2px solid var(--paper);outline-offset:-2px}
+@media(max-width:610px){
+ .plan-root .compare-grid{grid-template-columns:54px 1fr 1fr .86fr 1.4fr .8fr}
+ .plan-root .compare-grid>*{padding:8px 3px}
+ .plan-root .compare-grid b{font-size:16px}
+ .plan-root .compare-grid span{font-size:11px;line-height:1.22;text-align:right}
+ .plan-root .compare-grid strong{font-size:12px}
+ .plan-root .parallel .trial-title{gap:5px}
+ .plan-root .trial-title h3{font-size:16px}
+ .plan-root .trial-count{font-size:12px}
+ .plan-root .diff-strip{grid-template-columns:90px 1fr}
+ .plan-root .trial-track{gap:3px}
+}
