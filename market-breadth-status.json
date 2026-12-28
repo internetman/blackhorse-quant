@@ -1,13 +1,13 @@
 {
   "status": "success",
-  "attemptedAt": "2026-12-25T18:26:06+08:00",
-  "asOf": "2026-12-25",
-  "expectedCloseDate": "2026-12-25",
-  "coveragePct": 97.683324,
+  "attemptedAt": "2026-12-28T18:45:35+08:00",
+  "asOf": "2026-12-28",
+  "expectedCloseDate": "2026-12-28",
+  "coveragePct": 97.645032,
   "availableMetrics": [
     "ma20",
     "ma50"
   ],
-  "lastCollectedAt": "2026-12-25T18:26:06+08:00",
+  "lastCollectedAt": "2026-12-28T18:45:34+08:00",
   "note": "Mac mini completed-date BaoStock breadth, with same-date close and representative adjusted-history validation"
 }
