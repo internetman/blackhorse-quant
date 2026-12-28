@@ -17,9 +17,21 @@
     },
     "api/m2-history.py": {
       "maxDuration": 30
+    },
+    "api/bank.py": {
+      "maxDuration": 30,
+      "includeFiles": "bank-snapshot.json"
     }
   },
   "rewrites": [
+    {
+      "source": "/api/bank",
+      "destination": "/api/bank.py"
+    },
+    {
+      "source": "/bank",
+      "destination": "/bank.html"
+    },
     {
       "source": "/api/public-market",
       "destination": "/api/public-market.py"

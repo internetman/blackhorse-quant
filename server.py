@@ -26,6 +26,14 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent
 STATIC_FILES = {
+    "/bank": (ROOT / "bank.html", "text/html; charset=utf-8"),
+    "/bank.html": (ROOT / "bank.html", "text/html; charset=utf-8"),
+    "/bank.css": (ROOT / "bank.css", "text/css; charset=utf-8"),
+    "/bank-snapshot.json": (ROOT / "bank-snapshot.json", "application/json; charset=utf-8"),
+    "/bank-model.js": (ROOT / "bank-model.js", "text/javascript; charset=utf-8"),
+    "/bank-ledger.js": (ROOT / "bank-ledger.js", "text/javascript; charset=utf-8"),
+    "/bank-journal.js": (ROOT / "bank-journal.js", "text/javascript; charset=utf-8"),
+    "/bank.js": (ROOT / "bank.js", "text/javascript; charset=utf-8"),
     "/market-trading-calendar.json": (ROOT / "market-trading-calendar.json", "application/json; charset=utf-8"),
     "/market-weather.js": (ROOT / "market-weather.js", "text/javascript; charset=utf-8"),
     "/market-breadth-status.json": (ROOT / "market-breadth-status.json", "application/json; charset=utf-8"),
@@ -1337,6 +1345,13 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_error(404, "Not found")
                 return
             self.serve_file(ROOT / "m2-history" / history_name, "application/json; charset=utf-8")
+            return
+        if parsed.path == "/api/bank":
+            from bank_feed import get_data
+            try:
+                self.serve_json(get_data())
+            except (OSError, ValueError, KeyError, IndexError, TypeError):
+                self.send_error(503, "No verified bank closing data")
             return
         if parsed.path == "/api/dashboard":
             params = urllib.parse.parse_qs(parsed.query)
