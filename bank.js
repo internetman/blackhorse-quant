@@ -4,6 +4,7 @@
   const fmt = x => x == null ? '—' : x.toFixed(2);
   const pct = x => x==null ? '—' : Math.abs(x)<.00005 && x!==0 ? (x<0?'−':'＋')+'<0.01%' : (x>0?'+':'')+fmt(x*100)+'%';
   const tone = x => x>0?'up':x<0?'down':'';
+  let verified=false;
   let data, days=[], idx=0, period=60, cacheKey='heimaq.bank.market.v1', busy=false;
   const banks=BankModel.banks;
   banks.forEach(([code,name],i)=>$('chartType').add(new Option(name+'走势',i)));
@@ -17,7 +18,10 @@
       else a.removeAttribute('aria-current');
     });
     if(journal) BankJournal.render();
-    else if(days.length) draw();
+    else if(days.length) {
+      AbcWatch.show(data,days[idx],idx===days.length-1,verified);
+      draw();
+    }
   }
   window.addEventListener('hashchange',()=>{showTab();window.scrollTo(0,0)});
   document.querySelectorAll('.views a').forEach(a=>a.addEventListener('click',e=>{
@@ -128,6 +132,7 @@
     $('prev').disabled=idx===0;
     $('forward').disabled=$('latest').disabled=last;
     $('replay').textContent=last?'收盘日':'历史回看';
+    AbcWatch.show(data, d, last, verified);
     signals(d); table(d); draw();
   }
   $('date').onchange=()=>selectDay(days.findIndex(d=>d.date===$('date').value));
@@ -160,10 +165,11 @@
     $('notice').hidden=!message;
     $('notice').textContent=message;
   }
-  function install(raw,source) {
+  function install(raw,source,checked=false) {
     if(data && data.asOf>raw.asOf)return false;
     const next=BankModel.series(raw);
     const selected=idx<days.length-1?days[idx].date:null;
+    verified=checked && AbcWatch.current(raw.asOf);
     data=raw; days=next;
     $('date').replaceChildren(...days.slice().reverse().map(d=>new Option(d.date,d.date)));
     $('stamp').textContent=raw.asOf+' 收盘 · '+source+' · 交易日 16:00 后刷新';
@@ -194,13 +200,15 @@
       } catch {}
     }
     let finished=false;
-    const fallback=days.length?null:read('/bank-snapshot.json',7000).then(raw=>{
-      if(!finished)install(raw,'历史快照，核对中');
+    const fallback=read('/bank-snapshot.json',7000).then(raw=>{
+      const fresh=raw.status==='snapshot'&&AbcWatch.current(raw.asOf);
+      if(!finished && (fresh||!days.length))install(raw,fresh?'已发布收盘':'历史快照，核对中',fresh);
     }).catch(()=>{});
     try {
       const raw=await read('/api/bank',25000);
       const ok=['verified','updated'].includes(raw.status) && raw.expectedAsOf===raw.asOf;
-      if(!install(raw,ok?'收盘日已核对':'历史快照'))throw Error('行情日期早于本机快照');
+      if(!ok && verified && AbcWatch.current(data?.asOf)) throw Error('保留已发布的日线');
+      if(!install(raw,ok?'收盘日已核对':'历史快照',ok))throw Error('行情日期早于本机快照');
       finished=true;
       if(ok){
         try {localStorage.setItem(cacheKey,JSON.stringify(raw))} catch {}
@@ -209,6 +217,11 @@
       }
     }catch{
       await fallback;
+      if(verified&&AbcWatch.current(data?.asOf)){
+        $('stamp').textContent=data.asOf+' 收盘 · 已发布快照 · 交易日 16:00 后刷新';
+        notice('实时接口暂不可用，使用已核对日期的收盘快照。');
+        return;
+      }
       $('stamp').textContent=data?data.asOf+' 收盘 · 历史快照':'暂无可用行情';
       notice(data?'暂时无法核对最新行情，保留 '+data.asOf+' 收盘数据。请稍后刷新。':'未能加载行情，请稍后刷新。你仍可查看或记录交易。');
     }finally{
@@ -217,6 +230,18 @@
     }
   }
   $('refresh').onclick=refresh;
+  function updateDay() {
+    if (!data || busy || document.hidden) return;
+    if (!verified || !AbcWatch.current(data.asOf)) {
+      verified=false;
+      AbcWatch.show(data, days[idx], idx===days.length-1, false);
+      refresh();
+    } else AbcWatch.show(data, days[idx], idx===days.length-1, verified);
+  }
+  document.addEventListener('visibilitychange', updateDay);
+  window.addEventListener('pageshow', updateDay);
+  setInterval(updateDay, 300000);
   showTab();
   refresh();
 })();
+

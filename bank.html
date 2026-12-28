@@ -7,11 +7,13 @@
   <link rel="canonical" href="https://www.heimaq.com/bank">
   <title>银行波段 · 黑马量化</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%239ae8b2'/%3E%3Cpath d='M5 21 12 13 17 18 27 8' stroke='%230b1919' fill='none' stroke-width='3'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/bank.css">
+  <link rel="stylesheet" href="/bank.css?v=close2">
   <script defer src="/bank-model.js"></script>
   <script defer src="/bank-ledger.js"></script>
   <script defer src="/bank-journal.js"></script>
-  <script defer src="/bank.js"></script>
+  <script defer src="/abc-plan.js"></script>
+  <script defer src="/abc-watch.js"></script>
+  <script defer src="/bank.js?v=close2"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -41,6 +43,20 @@
     <div id="notice" role="status" hidden></div>
     <noscript>请启用 JavaScript 查看行情并使用手动账本。</noscript>
     <section id="watch" hidden>
+      <section class="panel abc" id="abcCard" aria-labelledby="abcTitle">
+        <div class="flex">
+          <div class="abcHeading"><h2 id="abcTitle">农业银行</h2><span>601288</span><span id="abcDate"></span></div>
+          <button id="abcEdit" class="link"><svg><use href="#lock"/></svg><span id="abcEditLabel">设置持仓</span></button>
+        </div>
+        <div class="abcMain">
+          <div class="abcView" role="status">
+            <h3 id="abcAction">核对行情中</h3>
+            <p id="abcReason"></p>
+          </div>
+          <div class="abcStats" id="abcStats"></div>
+        </div>
+        <div class="abcNote" id="abcNote"></div>
+      </section>
       <div class="hero">
         <section class="panel plot">
           <div class="flex cap">
@@ -65,6 +81,8 @@
         <p>六大行指数以 2026-02-10 为 100，按工、农、中、建、交、邮储每日等权计算，除息日计入税前现金分红。科技用科创50代表，市场对照用沪深300。对比图把所选区间起点设为 0%，含息指数与价格指数的分红口径不同。个股图和均线按含息走势折算到选定日收盘价，涨跌计入分红。</p>
         <p>当六大行指数高于 20 日线，20 日线高于 5 个交易日前，近 20 日表现强于沪深300，且前一天收在 5 日线下、当天收回 5 日线时，记为一次回调收复。四项均满足才标记。银行涨、科技跌仅作为背景。观察标记可重复出现，不等于独立交易，也不代表未来收益。</p>
         <p>回看只计算所选收盘日及此前行情。盘中展示上一完整收盘，数据异常时保留并标明最近可用日期。记账按实际成交日期，与回看的日期相互独立。</p>
+        <p>农行跟踪沿用六大行组合的研究规则。持仓期间不加仓。已到期的旧仓单列，后买入的批次按各自的买入价测算。买入日算第 1 个交易日，第 5 日收盘退出。买入次日起检查未复权最低价，较买入参考成本下跌 3% 减半，5% 清仓，触发价向下取整到分。减半股数按整手向上取整。跨除息按短线税后分红估算。历史日线只用于复核，不能确认成交，跳空有滑点风险。</p>
+        <p>这里只做收盘复盘，无盘中监控和自动委托。农行持仓可单独填写，也可使用本机交易账本。账本模式以本轮首次买入日和持仓均价估算，已卖出至少一半时不重复提示减半。单独设置的持仓只保存在当前浏览器，卖出后请更新，账本备份不包含这项设置。</p>
         <p id="dataOrigin"></p>
       </details>
     </section>
@@ -80,6 +98,23 @@
     </section>
     <footer>黑马量化　/　银行波段研究　·　仅供观察与复盘，所有交易由你在券商端操作。</footer>
   </main>
+  <dialog id="abcDialog" aria-labelledby="abcDialogTitle">
+    <form id="abcForm" method="dialog" autocomplete="off">
+      <div class="flex"><h2 id="abcDialogTitle">农行持仓跟踪</h2><button type="button" aria-label="关闭持仓设置" id="abcCancel" class="link"><svg><use href="#x"/></svg></button></div>
+      <div class="fields">
+        <label class="full">持仓来源<select name="mode"><option value="manual">单独填写当前持仓</option><option value="ledger">使用「我的交易」账本</option><option value="flat">已清仓，只看信号</option></select></label>
+        <label data-manual>本批股数<input name="qty" type="number" min="100" step="100" max="1000000000" inputmode="numeric" required></label>
+        <label data-manual>本批买入价（元）<input name="cost" type="number" min="0.01" max="100000" step="0.0001" inputmode="decimal" required></label>
+        <label data-manual class="full">买入日期（可稍后补填）<input name="buyDate" type="date" min="2026-01-01"></label>
+        <label data-manual id="abcSince" class="full">开始核对止损的日期<input name="since" type="date" min="2026-01-01"></label>
+        <label data-manual class="full">另有已满 5 个交易日的旧仓（股）<input name="older" type="number" min="0" max="1000000000" step="100" inputmode="numeric" value="0"></label>
+        <label data-manual class="full abcCheck"><input name="halfDone" type="checkbox">已完成本轮减半，不重复提示</label>
+      </div>
+      <p id="abcHint" class="meta"></p>
+      <p id="abcError" role="alert"></p>
+      <div class="flex"><span class="meta">仅本机保存，不会下单</span><button class="primary" type="submit">保存设置</button></div>
+    </form>
+  </dialog>
   <dialog id="editor" aria-labelledby="editTitle">
     <form id="form" method="dialog">
       <div class="flex"><h2 id="editTitle">记一笔</h2><button type="button" id="close" aria-label="关闭"><svg><use href="#x"/></svg></button></div>
@@ -100,3 +135,4 @@
   <div id="toast" hidden role="status"></div>
 </body>
 </html>
+
