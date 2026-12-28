@@ -54,15 +54,23 @@ def number(value, *, zero=False):
 
 
 def snapshot():
-    feed = json.loads(SNAPSHOT.read_text(encoding='utf-8'))
+    return validate_snapshot(json.loads(SNAPSHOT.read_text(encoding='utf-8')))
+
+
+def validate_snapshot(feed):
     rows = feed['rows']
-    if [r['date'] for r in rows] != dates(rows[0]['date'], feed['asOf']):
+    if not rows or rows[-1]['date'] != feed['asOf'] or (
+            [r['date'] for r in rows] != dates(rows[0]['date'], feed['asOf'])):
         raise ValueError('Incomplete bank snapshot')
     for r in rows:
         if len(r['close']) != 6 or len(r['div']) != 6:
             raise ValueError('Incomplete bank row')
         for x in r['close'] + [r['kc'], r['hs']]:
             number(x)
+        # Older study rows have no intraday observations. Never substitute
+        # the closing price for a missing low.
+        if 'abcLow' in r and number(r['abcLow']) > r['close'][BANKS.index('601288')]:
+            raise ValueError('Agricultural Bank low exceeds close')
         for x in r['div']:
             number(x, zero=True)
     return feed
@@ -75,7 +83,7 @@ def request_json(base, params, referer):
         return json.loads(response.read(1024 * 1024))
 
 
-def fetch_prices(provider, code, sessions, adjusted=False):
+def fetch_prices(provider, code, sessions, adjusted=False, *, with_lows=False):
     start, end = sessions[0], sessions[-1]
     if provider == '腾讯':
         symbol = 'sh' + code
@@ -97,7 +105,19 @@ def fetch_prices(provider, code, sessions, adjusted=False):
     selected = [bar for bar in bars if start <= bar[0] <= end]
     if [bar[0] for bar in selected] != sessions:
         raise ValueError('Missing or duplicate dates')
-    return [number(bar[2]) for bar in selected]
+    closes = [number(bar[2]) for bar in selected]
+    if not with_lows:
+        return closes
+    # Both vendors return date, open, close, high, low in this order.
+    lows = []
+    for bar, close in zip(selected, closes):
+        if len(bar) < 5:
+            raise ValueError('Missing daily low')
+        low, opening, high = number(bar[4]), number(bar[1]), number(bar[3])
+        if not (low <= opening <= high and low <= close <= high):
+            raise ValueError('Inconsistent OHLC')
+        lows.append(low)
+    return closes, lows
 
 
 def cash_actions(code, sessions):
@@ -120,11 +140,14 @@ def cash_actions(code, sessions):
     return [result.get(day, 0) for day in sessions]
 
 
-def load_one(item):
+def load_one(item, *, with_lows=False):
     code, anchor, sessions = item
     for provider in ('腾讯', '东方财富'):
         try:
-            raw = fetch_prices(provider, code, sessions)
+            if with_lows:
+                raw, lows = fetch_prices(provider, code, sessions, with_lows=True)
+            else:
+                raw = fetch_prices(provider, code, sessions)
             if abs(raw[0] - anchor) > .001:
                 raise ValueError('Raw price disagrees with last trusted close')
             cash = [0] * len(raw)
@@ -144,6 +167,10 @@ def load_one(item):
                         future += amount
                 if any(abs((raw[i] + cash[i]) / raw[i-1] - 1) > .102 for i in range(1, len(raw))):
                     raise ValueError('Unexpected bank-price discontinuity')
+            if with_lows:
+                if any((lows[i] + cash[i]) / raw[i-1] < .898 for i in range(1, len(raw))):
+                    raise ValueError('Unexpected low relative to previous close')
+                return raw, cash, provider, lows
             return raw, cash, provider
         except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError):
             if provider == '东方财富':
@@ -157,10 +184,13 @@ def refresh(base, target):
     row = base['rows'][-1]
     anchors = row['close'] + [row['kc'], row['hs']]
     with ThreadPoolExecutor(max_workers=8) as pool:
-        series = list(pool.map(load_one, [(code, price, sessions) for code, price in zip(CODES, anchors)]))
+        jobs = [pool.submit(load_one, (code, price, sessions), with_lows=code == '601288')
+                for code, price in zip(CODES, anchors)]
+        series = [job.result() for job in jobs]
+    abc_lows = series[BANKS.index('601288')][3]
     rows = list(base['rows'])
     for i, day in enumerate(sessions[1:], 1):
-        rows.append(dict(date=day, kc=series[6][0][i], hs=series[7][0][i],
+        rows.append(dict(date=day, abcLow=abc_lows[i], kc=series[6][0][i], hs=series[7][0][i],
                          close=[x[0][i] for x in series[:6]], div=[x[1][i] for x in series[:6]]))
     providers = '、'.join(sorted({s[2] for s in series}))
     return dict(asOf=target, status='updated', source='历史快照 + ' + providers + '日线', rows=rows)
